@@ -89,15 +89,15 @@
       "errores_ocr_observados": "Ruptura del orden de lectura en tablas sin bordes, separación de meses y cifras, símbolos basura por comillas de repetición (,,) y errores numéricos (1883 -> 1888, 27 -> 21, 95 -> %)."
     },
     {
-      "id": "pagina_4,5,6",
+      "id": "página mixta de prueba",
       "seccion_articulo": "Estudio acerca de la variabilidad de las funciones (conclusión)",
       "autor": "Manuel Marroquín y Rivera (Socio fundador)",
       "cuaderno": "Tomo I, Cuaderno núm. 2 (agosto de 1887)",
       "paginas_impresas": "43-45",
       "paginas_pdf": "59-61",
-      "archivo_imagen": "imagenes/pagina_4,5,6.jpg",
-      "archivo_ocr": "ocr_crudo/pagina_4,5,6.txt",
-      "archivo_corregido": "texto_corregido/pagina_4,5,6.txt",
+      "archivo_imagen": "imagenes/paginamixtadeprueba.jpg",
+      "archivo_ocr": "ocr_crudo/paginamixtadeprueba.txt",
+      "archivo_corregido": "texto_corregido/paginamixtadeprueba.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Orden de lectura invertido por collage de tres hojas (43 -> 45 -> 44), colapso total de ecuaciones diferenciales y degradación de letras por baja resolución relativa."
     }
