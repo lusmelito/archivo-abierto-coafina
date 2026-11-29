@@ -61,7 +61,7 @@
       "paginas_pdf": "59-61",
       "archivo_imagen": "imagenes/pagina_4,5,6-01.jpg",
       "archivo_ocr": "ocr_crudo/pagina_4,5,6-01.txt",
-      "archivo_corregido": "texto_corregido/pagina_4,5,6-01.txt",
+      "archivo_corregido": "texto_corregido/pagina_4,5,6.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Orden de lectura invertido por collage de tres hojas (43 -> 45 -> 44), colapso total de ecuaciones diferenciales y degradación de letras por baja resolución relativa."
     },
