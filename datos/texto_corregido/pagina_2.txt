@@ -1,0 +1,40 @@
+220
+
+[Nota editorial: Se reconstruye la lectura fila por fila y se resuelven las comillas de repetición (,,) del original impreso para facilitar la lectura y la búsqueda de términos. En la página 219 el último mes (Mayo) indica «menos que», por lo que Junio y Julio heredan ese criterio.]
+
+Humedad máxima (continuación de la pág. 219)
+Mes | En 1883 (pronóstico) | En 1884 (resultado)
+Junio | menos que 97 | se obtuvo 91
+Julio | menos que 93 | se obtuvo 88
+Agosto | más que 89 | se obtuvo 89
+Septiembre | más que 93 | se obtuvo 92
+Octubre | más que 90 | se obtuvo 92
+Noviembre | menos que 92 | se obtuvo 93
+Diciembre | más que 89 | se obtuvo 95
+
+Estaciones máximas:
+Invierno: más seco que el del año de 1883.
+Primavera: más seco que el del año de 1883.
+Estío: más seco que el del año de 1883.
+Otoño: más húmedo que el del año de 1883.
+
+Las mínimas dan:
+Mes | En 1883 (pronóstico) | En 1884 (resultado)
+Enero | menos que 24 | se obtuvo 22
+Febrero | menos que 23 | se obtuvo 18
+Marzo | menos que 23 | se obtuvo 11
+Abril | más que 16 | se obtuvo 24
+Mayo | menos que 23 | se obtuvo 17
+Junio | menos que 33 | se obtuvo 20
+Julio | menos que 36 | se obtuvo 35
+Agosto | más que 41 | se obtuvo 31
+Septiembre | menos que 51 | se obtuvo 42
+Octubre | más que 28 | se obtuvo 31
+Noviembre | más que 27 | se obtuvo 31
+Diciembre | menos que 23 | se obtuvo 27
+
+Estaciones mínimas:
+Invierno: más seco que el del año de 1883.
+Primavera: más seco que el del año de 1883.
+Estío: más seco que el del año de 1883.
+Otoño: más húmedo que el del año de 1883.
