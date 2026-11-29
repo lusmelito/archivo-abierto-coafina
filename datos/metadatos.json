@@ -78,14 +78,14 @@
       "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
     },
     {
-      "id": "bleh_page-0002",
+      "id": "página 17",
       "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
       "autor": "Rafael Aguilar Santillán (Socio fundador)",
       "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
       "paginas_impresas": "Sección de Ozono (13-26)",
-      "archivo_imagen": "imagenes/bleh_page-0002.jpg",
-      "archivo_ocr": "ocr_crudo/bleh_page-0002.txt",
-      "archivo_corregido": "texto_corregido/bleh_page-0002.txt",
+      "archivo_imagen": "imagenes/pagina17.jpg",
+      "archivo_ocr": "ocr_crudo/pagina17.txt",
+      "archivo_corregido": "texto_corregido/pagina17.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
     },
