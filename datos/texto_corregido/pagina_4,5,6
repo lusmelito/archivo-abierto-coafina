@@ -1,0 +1,55 @@
+43–45
+
+[Nota editorial: Se restituye el orden correcto de lectura (págs. 43, 44 y 45), se transcriben las ecuaciones diferenciales en notación matemática plana (donde los paréntesis como (dy/dx) indican derivadas evaluadas en x = 0), se unen las palabras cortadas por guion de fin de línea y se conserva la ortografía histórica del original («á», «ó», «fué», «Bernouilli»).]
+
+--- PÁGINA 43 ---
+
+Sustituyendo en la (4) el valor dado por la (5), tendremos:
+
+(d^3y/dx^3) = d^3y/dx^3 - (d^4y/dx^4)x - ... etc. (6)
+
+Sustituyendo en la (3) los valores dados por la (5) y la (6):
+
+(d^2y/dx^2) = d^2y/dx^2 - (d^3y/dx^3 - (d^4y/dx^4)x - ...)x - (d^4y/dx^4 - ...)(x^2/2) - ... etc.
+
+Haciendo las operaciones indicadas y reduciendo:
+
+(d^2y/dx^2) = d^2y/dx^2 - (d^3y/dx^3)x + (d^4y/dx^4)(x^2/2) - ... etc. (7)
+
+Sustituyendo en la ecuación (2) los valores dados por las (5), (6), (7) resultará:
+
+(dy/dx) = dy/dx - (d^2y/dx^2 - (d^3y/dx^3)x + (d^4y/dx^4)(x^2/2) - ... etc.)x - (d^3y/dx^3 - (d^4y/dx^4)x + ...)(x^2/2) - (d^4y/dx^4 - ...)(x^3/6) - ... etc.
+
+que haciendo las operaciones indicadas y reduciendo, será
+
+(dy/dx) = dy/dx - (d^2y/dx^2)x + (d^3y/dx^3)(x^2/2) - (d^4y/dx^4)(x^3/6) + ... etc. (8)
+
+Por último sustituyendo en la fórmula de Maclaurin, los valores dados por las ecuaciones (5), (6), (7) y (8), obtendremos:
+
+y = (y) + (dy/dx - (d^2y/dx^2)x + (d^3y/dx^3)(x^2/2) - (d^4y/dx^4)(x^3/6) + ...)x + (1/2)(d^2y/dx^2 - (d^3y/dx^3)x + (d^4y/dx^4)(x^2/2) - ...)x^2 + (1/6)(d^3y/dx^3 - (d^4y/dx^4)x + ...)x^3 + (1/(2·3·4))(d^4y/dx^4 - ...)x^4 + ... etc.
+
+--- PÁGINA 44 ---
+
+que convenientemente simplificada nos dará:
+
+y = (y) + (dy/dx)x - (1/2)(d^2y/dx^2)x^2 + (1/6)(d^3y/dx^3)x^3 - (1/24)(d^4y/dx^4)x^4 + ... etc.
+
+Mas como (y) es independiente de x y por lo mismo constante, podemos representarla por C, y tendremos:
+
+f(x) = (dy/dx)x - (1/2)(d^2y/dx^2)x^2 + (1/(2·3))(d^3y/dx^3)x^3 ... + C,
+
+fórmula que fué encontrada por Bernouilli, y que presta importantísimos servicios, puesto que permite conocer la función de que proviene un coeficiente diferencial dado.
+
+Aplicaciones geométricas del estudio anterior.
+
+Hemos visto ya cómo el coeficiente diferencial se llegaba á conocer, tratándose de una función algebraica, buscando el coeficiente de la primera potencia de h en el desarrollo de dicha función que corresponde á un valor x + h de la variable; y vimos también cómo esta regla, tratándose de una función geométrica equivalía á la investigación de la cotangente del ángulo que con el eje de las y forma la tangente en un punto cualquiera de la curva que representa la función. Esta regla general nos permite encontrar siempre el coeficiente diferencial que corresponde á una función geométrica dada, pero hay muchos casos en que se puede simplificar la investigación de dicho coeficiente, sin que haya entonces necesidad de buscar la expresión general de la cotangente, bastando para esto recurrir á un artificio general y sencillo. Entremos en algunos detalles.
+
+El objeto general de todos los problemas de la Geometría es buscar unas magnitudes por medio del conocimiento que se tiene de otras, ligadas con las primeras por ciertas relaciones. Las
+
+--- PÁGINA 45 ---
+
+magnitudes desconocidas son, pues, funciones de las conocidas. Si estas últimas son constantes, las primeras también se presentarán como constantes. Así, por ejemplo, el valor 2πr de la circunferencia del círculo cuyo radio es r, es una cantidad constante por depender de r que es una cantidad constante para un círculo dado. Pero hay otras que por depender de un elemento variable se presentan bajo una forma capaz de tomar diversos valores para los distintos valores que puedan atribuirse al elemento variable del cual dependen. La longitud del arco de una curva comprendida entre el eje de las y y una ordenada cualquiera, es una magnitud de esta última clase, puesto que además de depender de las magnitudes constantes de las líneas que caracterizan á la curva dada, debe variar con las coordenadas de su extremidad. Las magnitudes de la 1ª clase pueden deducirse de las de las últimas, pues basta para esto atribuir determinado valor á los elementos variables de que dependen. Si suponemos, por ejemplo, el caso de un círculo referido á un diámetro y á la tangente que pasa por su extremidad, y buscamos la expresión de la longitud de un arco comprendido entre el origen y un punto cualquiera de la curva, esta expresión como dijimos, debe depender de las coordenadas de este punto y debe ser por lo mismo una expresión variable, pero si este punto coincide con la otra extremidad del diámetro que sirve de eje de las x, entonces el arco se ha convertido en una semicircunferencia, y su valor dependerá del que tengan las coordenadas de la extremidad del diámetro (x = 2r, y = 0), que por ser constantes atribuyen este mismo carácter á la expresión de la longitud de la semicircunferencia. Así, pues, se puede decir que el objeto final de todos los problemas geométricos es la investigación de expresiones de la forma
+
+M = f(x, y, ..., a, b),
+
+siendo x, y, etc., los diversos elementos variables, y representando a, b, etc., las magnitudes constantes que caracterizan á la línea, á la superficie ó al volumen que se considera.
