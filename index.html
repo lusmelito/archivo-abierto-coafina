@@ -817,6 +817,7 @@
       <a href="#historia-viva">Historia viva</a>
       <a href="#contexto">Contexto</a>
       <a href="#metadatos">Metadatos</a>
+      <a href="#descarga">Descarga</a>
     </nav>
   </div>
 </header>
@@ -977,6 +978,25 @@
       <p class="section-sub">Estructura cargada directamente desde <code>datos/metadatos.json</code>.</p>
       <div class="card">
         <ul id="metaList" class="meta-list"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+  <!-- DESCARGAS Y CITA -->
+    <section id="descargas" class="reveal">
+      <h2 class="section-title">Descargas y cita</h2>
+      <p class="section-sub">Paquete con textos, metadatos y proceso reproducible.</p>
+
+      <div class="card">
+        <button type="button" id="btnDescargarPaquete" class="btn-soft">
+          Descargar paquete (.zip)
+        </button>
+        <span id="downloadStatus" class="font-mono" style="margin-left:0.75rem;" aria-live="polite"></span>
+
+        <h3 class="hv-subhead">Cómo citar</h3>
+        <p id="citaTexto" class="doc-pre">Cargando cita desde datos/metadatos.json...</p>
+
+        <p id="fuenteLicenciaTexto" class="section-sub" style="margin-top:0.75rem;"></p>
       </div>
     </section>
   </div>
