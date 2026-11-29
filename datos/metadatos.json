@@ -13,6 +13,19 @@
     "version": "tesseract 5.5.0"
   },
   "paginas": [
+     {
+      "id": "Introduccion",
+      "seccion_articulo": "Introducción",
+      "autor": "Miguel Pérez (Miembro Honorario)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "V (sin numerar)",
+      "paginas_pdf": "11",
+      "archivo_imagen": "imagenes/Introduccion.jpg",
+      "archivo_ocr": "ocr_crudo/Introduccion.txt",
+      "archivo_corregido": "texto_corregido/Introduccion.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
+    },
     {
       "id": "pagina_1",
       "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
@@ -38,19 +51,6 @@
       "archivo_corregido": "texto_corregido/pagina_2.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Ruptura del orden de lectura en tablas sin bordes, separación de meses y cifras, símbolos basura por comillas de repetición (,,) y errores numéricos (1883 -> 1888, 27 -> 21, 95 -> %)."
-    },
-    {
-      "id": "Introduccion",
-      "seccion_articulo": "Introducción",
-      "autor": "Miguel Pérez (Miembro Honorario)",
-      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
-      "paginas_impresas": "V (sin numerar)",
-      "paginas_pdf": "11",
-      "archivo_imagen": "imagenes/Introduccion.jpg",
-      "archivo_ocr": "ocr_crudo/Introduccion.txt",
-      "archivo_corregido": "texto_corregido/Introduccion.txt",
-      "estado_revision": "Revisada por humanos",
-      "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
     },
     {
       "id": "pagina_4,5,6",
