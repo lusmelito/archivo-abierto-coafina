@@ -405,6 +405,7 @@
     }
 
     .image-stage {
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 4px);
@@ -481,6 +482,7 @@
     }
 
     .drawer-card {
+      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 4px);
@@ -553,6 +555,8 @@
 
     /* Historia viva */
     .card {
+      min-width: 0;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -618,6 +622,8 @@
     }
 
     .map-frame {
+      min-width: 0;
+      width: 100%;
       height: 360px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
@@ -626,7 +632,7 @@
     }
 
     .map-frame .leaflet-tile-pane {
-      filter: sepia(0.24) hue-rotate(38deg) saturate(0.85) brightness(1.03);
+      filter: sepia(0.22) hue-rotate(38deg) saturate(0.85) brightness(1.03);
     }
 
     .map-frame .leaflet-popup-content-wrapper {
@@ -638,6 +644,7 @@
     }
 
     .places-list {
+      min-width: 0;
       list-style: none;
       padding: 0;
       margin: 0;
@@ -646,8 +653,13 @@
       gap: 0.85rem;
     }
 
+    .places-list li {
+      min-width: 0;
+    }
+
     .places-item-btn {
       width: 100%;
+      max-width: 100%;
       text-align: left;
       background: var(--background);
       border: 1px solid var(--border);
@@ -656,6 +668,8 @@
       color: var(--foreground);
       font-family: var(--font-serif);
       font-size: 0.96rem;
+      line-height: 1.5;
+      overflow-wrap: break-word;
       cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
@@ -1065,9 +1079,8 @@
       scrollWheelZoom: false
     }).setView([15.5, -86.0], 4);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 18
     }).addTo(leafletMap);
 
