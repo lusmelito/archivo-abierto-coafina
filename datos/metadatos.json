@@ -14,7 +14,7 @@
   },
   "paginas": [
      {
-      "id": "Introduccion",
+      "id": "Introducción",
       "seccion_articulo": "Introducción",
       "autor": "Miguel Pérez (Miembro Honorario)",
       "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
@@ -27,15 +27,15 @@
       "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
     },
     {
-      "id": "pagina_1",
+      "id": "página 219",
       "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
       "autor": "Profesor D. Benigno González (Observatorio del Colegio del Estado, Puebla)",
       "cuaderno": "Tomo I, Cuaderno núm. 4 (octubre de 1887) y continuación",
       "paginas_impresas": "219",
       "paginas_pdf": "249",
-      "archivo_imagen": "imagenes/pagina_1.jpg",
-      "archivo_ocr": "ocr_crudo/pagina_1.txt",
-      "archivo_corregido": "texto_corregido/pagina_1.txt",
+      "archivo_imagen": "imagenes/pagina219.jpg",
+      "archivo_ocr": "ocr_crudo/pagina219.txt",
+      "archivo_corregido": "texto_corregido/pagina219.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Palabras partidas por guion, sustituciones menores en prosa (Este -> Jiste) y colapso en la tabla de humedad (omisión de Abril y distorsión de 84 a 34 en Mayo)."
     },
