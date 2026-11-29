@@ -27,6 +27,30 @@
       "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
     },
     {
+      "id": "página 16",
+      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
+      "autor": "Rafael Aguilar Santillán (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "Sección de Ozono (13-26)",
+      "archivo_imagen": "imagenes/pagina16.jpg",
+      "archivo_ocr": "ocr_crudo/pagina16.txt",
+      "archivo_corregido": "texto_corregido/pagina16.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
+    },
+    {
+      "id": "página 17",
+      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
+      "autor": "Rafael Aguilar Santillán (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "Sección de Ozono (13-26)",
+      "archivo_imagen": "imagenes/pagina17.jpg",
+      "archivo_ocr": "ocr_crudo/pagina17.txt",
+      "archivo_corregido": "texto_corregido/pagina17.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
+    },
+    {
       "id": "página 219",
       "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
       "autor": "Profesor D. Benigno González (Observatorio del Colegio del Estado, Puebla)",
@@ -64,30 +88,6 @@
       "archivo_corregido": "texto_corregido/pagina_4,5,6.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Orden de lectura invertido por collage de tres hojas (43 -> 45 -> 44), colapso total de ecuaciones diferenciales y degradación de letras por baja resolución relativa."
-    },
-    {
-      "id": "página 16",
-      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
-      "autor": "Rafael Aguilar Santillán (Socio fundador)",
-      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
-      "paginas_impresas": "Sección de Ozono (13-26)",
-      "archivo_imagen": "imagenes/pagina16.jpg",
-      "archivo_ocr": "ocr_crudo/pagina16.txt",
-      "archivo_corregido": "texto_corregido/pagina16.txt",
-      "estado_revision": "Revisada por humanos",
-      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
-    },
-    {
-      "id": "página 17",
-      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
-      "autor": "Rafael Aguilar Santillán (Socio fundador)",
-      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
-      "paginas_impresas": "Sección de Ozono (13-26)",
-      "archivo_imagen": "imagenes/pagina17.jpg",
-      "archivo_ocr": "ocr_crudo/pagina17.txt",
-      "archivo_corregido": "texto_corregido/pagina17.txt",
-      "estado_revision": "Revisada por humanos",
-      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
     },
     {
       "id": "bleh_page-0003",
