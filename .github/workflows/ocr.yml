@@ -1,0 +1,45 @@
+name: Ejecutar OCR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'datos/imagenes/**'
+
+permissions:
+  contents: write
+
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Tesseract OCR en espanol
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-spa
+
+      - name: Registrar version del motor OCR
+        run: |
+          mkdir -p datos/ocr_crudo
+          tesseract --version > datos/ocr_crudo/version_ocr.txt
+
+      - name: Ejecutar OCR sobre las imagenes
+        shell: bash
+        run: |
+          shopt -s nullglob nocaseglob
+          for img in datos/imagenes/*.{jpg,jpeg,png,tif,tiff}; do
+            nombre=$(basename "$img")
+            base="${nombre%.*}"
+            tesseract "$img" "datos/ocr_crudo/${base}" -l spa
+          done
+
+      - name: Guardar resultados en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datos/ocr_crudo/
+          git diff --staged --quiet || git commit -m "OCR automatico con Tesseract"
+          git push
