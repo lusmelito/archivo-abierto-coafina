@@ -96,7 +96,7 @@
       }
     }
 
-    /* Header estilo Archivo Abierto */
+    /* Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -156,9 +156,9 @@
       color: var(--primary);
     }
 
-    /* Portada / Hero */
+    /* Hero */
     .hero {
-      padding: 3.5rem 0 2.25rem;
+      padding: 3.4rem 0 2.1rem;
       animation: fadeUp 0.65s var(--ease-out) both;
     }
 
@@ -172,22 +172,21 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+      font-size: clamp(2.25rem, 5vw, 4rem);
       line-height: 1.06;
       color: var(--primary);
       margin: 0.65rem 0 0;
     }
 
     .hero .lead {
-      margin: 1.15rem 0 0;
+      margin: 1.1rem 0 0;
       max-width: 44rem;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       line-height: 1.6;
-      color: var(--foreground);
     }
 
     .hero-actions {
-      margin-top: 1.85rem;
+      margin-top: 1.75rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
@@ -197,7 +196,6 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
       text-decoration: none;
       background: var(--primary);
       color: var(--primary-foreground);
@@ -209,15 +207,11 @@
       transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      opacity: 0.93;
-    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.93; }
 
     .btn-outline {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
       text-decoration: none;
       background: transparent;
       color: var(--primary);
@@ -229,14 +223,9 @@
       transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
     }
 
-    .btn-outline:hover {
-      background: var(--secondary);
-      transform: translateY(-1px);
-    }
+    .btn-outline:hover { background: var(--secondary); transform: translateY(-1px); }
 
-    section {
-      padding: 2.25rem 0;
-    }
+    section { padding: 2.25rem 0; }
 
     .section-title {
       font-size: clamp(1.75rem, 3vw, 2.35rem);
@@ -250,14 +239,6 @@
     }
 
     /* Selector y buscador */
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
     .page-pills {
       display: flex;
       flex-wrap: wrap;
@@ -267,7 +248,7 @@
 
     .page-pill {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -277,15 +258,19 @@
       transition: all 0.2s var(--ease-out);
     }
 
-    .page-pill:hover {
-      border-color: var(--primary);
-      background: var(--secondary);
-    }
-
+    .page-pill:hover { border-color: var(--primary); background: var(--secondary); }
     .page-pill.active {
       background: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
     }
 
     .search-input {
@@ -329,7 +314,7 @@
       font-size: 0.96rem;
     }
 
-    /* Escenario: Imagen original primero + botones autónomos */
+    /* Escenario: Imagen original primero */
     .expo-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -357,7 +342,6 @@
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--foreground);
     }
 
     .stage-actions {
@@ -445,11 +429,7 @@
       transition: all 0.2s var(--ease-out);
     }
 
-    .mode-btn:hover {
-      border-color: var(--primary);
-      background: var(--secondary);
-    }
-
+    .mode-btn:hover { border-color: var(--primary); background: var(--secondary); }
     .mode-btn.active {
       background: var(--primary);
       color: var(--primary-foreground);
@@ -464,10 +444,7 @@
       opacity: 0.45;
     }
 
-    .mode-btn.active .indicator {
-      background: var(--accent);
-      opacity: 1;
-    }
+    .mode-btn.active .indicator { background: var(--accent); opacity: 1; }
 
     .status-pill {
       font-family: var(--font-mono);
@@ -478,25 +455,21 @@
       color: var(--ok-fg);
     }
 
-    .status-pill.warn {
-      background: var(--warn-bg);
-      color: var(--warn-fg);
-    }
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
 
-    /* Cajones autónomos de texto */
+    /* Paneles lado a lado (en escritorio, cuando están abiertos) */
     .drawers-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
       padding: 0 1.35rem 1.35rem;
       background: var(--card);
     }
 
-    .drawers-grid:empty { display: none; padding: 0; }
-    .drawers-grid.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .drawers-grid.none-open { display: none; padding: 0; }
 
-    @media (max-width: 860px) {
-      .drawers-grid.two-cols { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .drawers-grid { grid-template-columns: 1fr; }
     }
 
     .drawer-card {
@@ -515,7 +488,6 @@
       align-items: center;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--foreground);
     }
 
     .drawer-close {
@@ -569,12 +541,12 @@
       font-size: 0.94rem;
     }
 
-    /* Tarjetas, Historia viva y Metadatos */
+    /* Historia viva: Línea de tiempo + Lugares + Auditoría 1884 */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.55rem;
       transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     }
 
@@ -583,10 +555,108 @@
       box-shadow: 0 8px 22px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
-    .grid-2 {
+    .hv-subhead {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin: 2rem 0 1rem;
+    }
+
+    .hv-subhead:first-child { margin-top: 0; }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .hito-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 1rem;
+      border-left: 2px solid color-mix(in oklab, var(--primary) 35%, transparent);
+      padding-left: 1rem;
+      align-items: start;
+    }
+
+    .hito-date {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hito-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0 0 0.2rem;
+    }
+
+    .hito-desc {
+      margin: 0;
+      color: var(--muted-foreground);
+    }
+
+    .places-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .places-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .map-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--secondary);
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .map-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 22%, transparent);
+    }
+
+    .map-label {
+      margin-top: 0.28rem;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: color-mix(in oklab, var(--card) 85%, transparent);
+      padding: 0.08rem 0.35rem;
+      border-radius: 4px;
+      color: var(--foreground);
+    }
+
+    .places-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .places-list strong {
+      font-family: var(--font-display);
+      color: var(--foreground);
     }
 
     .kpis {
@@ -672,6 +742,12 @@
     .res-emp { background: var(--warn-bg); color: var(--warn-fg); }
     .res-err { background: var(--err-bg); color: var(--err-fg); }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
     .meta-list {
       list-style: none;
       padding: 0;
@@ -725,17 +801,17 @@
     <div class="hero">
       <p class="hero-kicker">México · 1887–1888 · 7 páginas en archivo</p>
       <h1>Memorias de la Sociedad Científica «Antonio Alzate»</h1>
-      <p class="lead">Edición abierta con la lámina original en primer plano, OCR reproducible con Tesseract 5.5.0 y transcripción corregida por humanos accesibles de forma independiente.</p>
+      <p class="lead">Edición abierta con la lámina original en primer plano, OCR reproducible con Tesseract 5.5.0 y transcripción corregida por humanos disponibles de forma independiente.</p>
       <div class="hero-actions">
         <a href="#exposicion" class="btn-primary">Abrir la exposición</a>
         <a href="#historia-viva" class="btn-outline">Historia viva</a>
       </div>
     </div>
 
-    <!-- EXPOSICIÓN: IMAGEN PRIMERO + BOTONES AUTÓNOMOS -->
+    <!-- EXPOSICIÓN: IMAGEN PRIMERO + TEXTOS LADO A LADO -->
     <section id="exposicion" class="reveal">
       <h2 class="section-title">Exposición</h2>
-      <p class="section-sub">Observa primero la página original y abre por separado el texto crudo o el texto corregido.</p>
+      <p class="section-sub">Observa primero la página original y abre el texto crudo o el texto corregido; al abrirlos se muestran lado a lado.</p>
 
       <div id="pagePills" class="page-pills" role="tablist" aria-label="Páginas del archivo"></div>
 
@@ -778,8 +854,8 @@
           <span id="reviewBadge" class="status-pill"></span>
         </div>
 
-        <!-- 3. PANELES DESPLEGABLES INDEPENDIENTES -->
-        <div id="drawersGrid" class="drawers-grid">
+        <!-- 3. TEXTOS LADO A LADO -->
+        <div id="drawersGrid" class="drawers-grid none-open">
           <article class="drawer-card panel-enter" id="drawerOcr" style="display:none;">
             <div class="drawer-head">
               <span>OCR crudo · Tesseract 5.5.0</span>
@@ -805,13 +881,27 @@
       <div id="notesBox" class="notes-box"></div>
     </section>
 
-    <!-- HISTORIA VIVA -->
+    <!-- HISTORIA VIVA: LÍNEA DE TIEMPO + LUGARES + AUDITORÍA 1884 -->
     <section id="historia-viva" class="reveal">
       <h2 class="section-title">Historia viva</h2>
-      <p class="section-sub">Verificación de las predicciones de humedad de Benigno González en Puebla para 1884 (págs. 219–220).</p>
+      <p class="section-sub">Cronología del tomo, lugares citados en las memorias y verificación del pronóstico meteorológico de 1884.</p>
 
       <div class="card">
-        <p>A partir de seis años de observaciones diarias (1878–1883) en el Observatorio del Colegio del Estado en Puebla, el profesor Benigno González pronosticó si la humedad relativa de cada mes de <strong>1884</strong> superaría o quedaría por debajo de 1883.</p>
+        <h3 class="hv-subhead">Línea de tiempo</h3>
+        <div id="timelineList" class="timeline-list"></div>
+
+        <h3 class="hv-subhead">Lugares mencionados</h3>
+        <div class="places-grid">
+          <div class="map-box" id="placesMap">
+            <svg viewBox="0 0 100 75" style="position:absolute;inset:0;width:100%;height:100%;color:color-mix(in oklab, var(--primary) 22%, transparent);" aria-hidden="true">
+              <path d="M12 24 Q34 14 54 22 T88 26 L84 58 Q56 68 24 62 L10 46 Z" fill="currentColor" />
+            </svg>
+          </div>
+          <ul id="placesList" class="places-list"></ul>
+        </div>
+
+        <h3 class="hv-subhead">Auditoría del pronóstico climático de 1884 (Puebla)</h3>
+        <p>Con seis años de observaciones diarias (1878–1883) en el Observatorio del Colegio del Estado en Puebla, el profesor Benigno González pronosticó si la humedad relativa de cada mes de <strong>1884</strong> sería mayor o menor que en 1883.</p>
 
         <div class="kpis">
           <div class="kpi"><strong data-count="18" data-suffix=" / 24">18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
@@ -844,19 +934,19 @@
     <!-- CONTEXTO -->
     <section id="contexto" class="reveal">
       <h2 class="section-title">Contexto</h2>
-      <p class="section-sub">Procedencia del ejemplar y actividad científica registrada en el tomo.</p>
+      <p class="section-sub">Procedencia del ejemplar y redes científicas del tomo.</p>
 
       <div class="grid-2">
         <div class="card">
           <h3>Sociedad Científica «Antonio Alzate»</h3>
           <p>Fundada en octubre de 1884 en Ciudad de México, publicó este primer tomo en 1887–1888 en la Imprenta del Gobierno en el Ex-Arzobispado, reuniendo trabajos de meteorología, química del ozono, cálculo diferencial y divulgación científica.</p>
-          <p>En la página 65 del tomo se registra el canje de publicaciones con revistas científicas de <strong>Caracas, Venezuela</strong> (<em>Gaceta Científica</em>, <em>El Ensayo Médico</em> y <em>La Unión Médica</em>).</p>
+          <p>En la página 65 del tomo consta el canje de publicaciones con revistas científicas de <strong>Caracas, Venezuela</strong> (<em>Gaceta Científica</em>, <em>El Ensayo Médico</em> y <em>La Unión Médica</em>).</p>
         </div>
         <div class="card">
           <h3>Observatorio de Puebla y procedencia</h3>
           <ul class="meta-list">
-            <li><strong>Sede:</strong> Callejón de Alatriste, Colegio del Estado, Puebla.</li>
-            <li><strong>Registro:</strong> Tres lecturas diarias (7 a. m., 2 p. m. y 9 p. m.) con termómetro, barómetro y psicrómetro.</li>
+            <li><strong>Sede:</strong> Callejón de Alatriste, Colegio del Estado, Puebla (barómetro a 15,03 m sobre la banqueta).</li>
+            <li><strong>Registro:</strong> Tres lecturas diarias (7 a. m., 2 p. m. y 9 p. m.) entre 1878 y 1884 con termómetro, barómetro y psicrómetro.</li>
             <li><strong>Ejemplar digitalizado:</strong> Donado en 1890 a la <em>Library of the Museum of Comparative Zoölogy</em> (Harvard College), disponible en Wikimedia Commons / Internet Archive.</li>
           </ul>
         </div>
@@ -886,6 +976,50 @@
   let currentIndex = 0;
   const textCache = {};
   const drawersState = { ocr: false, corr: false };
+
+  const timelineItems = [
+    {
+      fecha: "1878–1883",
+      titulo: "Seis años de observaciones en Puebla",
+      texto: "El profesor Benigno González registra tres lecturas diarias (7 a. m., 2 p. m. y 9 p. m.) de termómetro, barómetro y psicrómetro en el Observatorio del Colegio del Estado."
+    },
+    {
+      fecha: "1884",
+      titulo: "Fundación de la Sociedad y pronóstico anual",
+      texto: "Se funda en octubre en Ciudad de México la Sociedad Científica «Antonio Alzate», mientras en Puebla se evalúa el pronóstico estadístico de humedad para 1884."
+    },
+    {
+      fecha: "1887–1888",
+      titulo: "Publicación del Tomo I de las Memorias",
+      texto: "Impreso en México por Sabás A. y Munguía en la Imprenta del Gobierno en el Ex-Arzobispado, con memorias sobre clima, ozono y variabilidad de las funciones."
+    },
+    {
+      fecha: "1890",
+      titulo: "Ingreso a la biblioteca de Harvard",
+      texto: "La Sociedad dona el ejemplar a la Library of the Museum of Comparative Zoölogy de Harvard College, hoy accesible en dominio público vía Wikimedia Commons."
+    }
+  ];
+
+  const placesItems = [
+    {
+      nombre: "Ciudad de México",
+      texto: "Sede de la Sociedad Científica «Antonio Alzate» y de la Imprenta del Gobierno en el Ex-Arzobispado.",
+      x: 42,
+      y: 44
+    },
+    {
+      nombre: "Puebla",
+      texto: "Observatorio del Colegio del Estado (callejón de Alatriste, 2.169,66 m s. n. m.), donde se midieron el clima y la humedad.",
+      x: 56,
+      y: 48
+    },
+    {
+      nombre: "Caracas",
+      texto: "Ciudad de canje científico registrada en la pág. 65 con Gaceta Científica, El Ensayo Médico y La Unión Médica.",
+      x: 78,
+      y: 52
+    }
+  ];
 
   const auditRows = {
     max: [
@@ -917,6 +1051,32 @@
       ["Diciembre", "menos que 23", 27, "Fallo"]
     ]
   };
+
+  function renderHistoriaVivaStatic() {
+    document.getElementById('timelineList').innerHTML = timelineItems.map(h => `
+      <div class="hito-row">
+        <span class="hito-date">${h.fecha}</span>
+        <div>
+          <h4 class="hito-title">${h.titulo}</h4>
+          <p class="hito-desc">${h.texto}</p>
+        </div>
+      </div>
+    `).join('');
+
+    const mapEl = document.getElementById('placesMap');
+    placesItems.forEach(p => {
+      const pin = document.createElement('span');
+      pin.className = 'map-pin';
+      pin.style.left = `${p.x}%`;
+      pin.style.top = `${p.y}%`;
+      pin.innerHTML = `<span class="map-dot"></span><span class="map-label">${p.nombre}</span>`;
+      mapEl.appendChild(pin);
+    });
+
+    document.getElementById('placesList').innerHTML = placesItems.map(p => `
+      <li><strong>${p.nombre}.</strong> ${p.texto}</li>
+    `).join('');
+  }
 
   function renderAudit(kind, btn) {
     if (btn) {
@@ -957,7 +1117,8 @@
     bOcr.setAttribute('aria-expanded', String(drawersState.ocr));
     bCorr.setAttribute('aria-expanded', String(drawersState.corr));
 
-    grid.classList.toggle('two-cols', drawersState.ocr && drawersState.corr);
+    const anyOpen = drawersState.ocr || drawersState.corr;
+    grid.classList.toggle('none-open', !anyOpen);
 
     if (drawersState.ocr) {
       dOcr.classList.remove('panel-enter');
@@ -1118,6 +1279,7 @@
 
   async function boot() {
     initObserver();
+    renderHistoriaVivaStatic();
     renderAudit('max');
     syncDrawers();
 
