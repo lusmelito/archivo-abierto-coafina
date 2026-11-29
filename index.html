@@ -108,7 +108,7 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
@@ -314,19 +314,94 @@
       font-size: 0.96rem;
     }
 
-    /* Escenario: Imagen original primero */
-    .expo-box {
+    /* Barra de botones autónomos */
+    .text-controls {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 4px);
-      overflow: hidden;
-      box-shadow: 0 8px 26px color-mix(in oklab, var(--foreground) 6%, transparent);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .text-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .mode-btn:hover { border-color: var(--primary); background: var(--secondary); }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .mode-btn .indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted-foreground);
+      opacity: 0.45;
+    }
+
+    .mode-btn.active .indicator { background: var(--accent); opacity: 1; }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+
+    /* Escenario: solo imagen a todo lo ancho cuando no hay textos abiertos;
+       imagen a la izquierda y pestañas de texto al lado cuando se abren */
+    .expo-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .expo-workspace.has-side-texts {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    @media (max-width: 900px) {
+      .expo-workspace.has-side-texts {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .image-stage {
-      padding: 1.35rem;
-      background: color-mix(in oklab, var(--paper) 65%, var(--card));
-      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 1.25rem;
+      box-shadow: 0 8px 26px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     .image-stage-top {
@@ -335,12 +410,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.6rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .image-stage-title {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
     }
 
@@ -397,95 +472,43 @@
       cursor: zoom-out;
     }
 
-    /* Botones autónomos de texto */
-    .text-controls {
-      padding: 1.1rem 1.35rem;
-      background: var(--card);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .text-toggle-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .mode-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--background);
-      color: var(--foreground);
-      cursor: pointer;
-      transition: all 0.2s var(--ease-out);
-    }
-
-    .mode-btn:hover { border-color: var(--primary); background: var(--secondary); }
-    .mode-btn.active {
-      background: var(--primary);
-      color: var(--primary-foreground);
-      border-color: var(--primary);
-    }
-
-    .mode-btn .indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted-foreground);
-      opacity: 0.45;
-    }
-
-    .mode-btn.active .indicator { background: var(--accent); opacity: 1; }
-
-    .status-pill {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok-fg);
-    }
-
-    .status-pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
-
-    /* Paneles lado a lado (en escritorio, cuando están abiertos) */
-    .drawers-grid {
+    /* Columna lateral de pestañas de texto (al lado de la imagen) */
+    .side-texts {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 1rem;
-      padding: 0 1.35rem 1.35rem;
-      background: var(--card);
     }
 
-    .drawers-grid.none-open { display: none; padding: 0; }
+    .side-texts:empty {
+      display: none;
+    }
 
-    @media (max-width: 820px) {
-      .drawers-grid { grid-template-columns: 1fr; }
+    .side-texts.two-side-by-side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 1120px) {
+      .side-texts.two-side-by-side {
+        grid-template-columns: 1fr;
+      }
     }
 
     .drawer-card {
-      background: var(--background);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: calc(var(--radius) + 2px);
       overflow: hidden;
+      box-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     .drawer-head {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
-      padding: 0.65rem 0.95rem;
+      padding: 0.7rem 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       font-family: var(--font-mono);
       font-size: 0.78rem;
     }
@@ -505,7 +528,7 @@
 
     .drawer-body {
       padding: 1rem;
-      max-height: 460px;
+      max-height: 680px;
       overflow-y: auto;
     }
 
@@ -541,7 +564,7 @@
       font-size: 0.94rem;
     }
 
-    /* Historia viva: Línea de tiempo + Lugares + Auditoría 1884 */
+    /* Historia viva */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -801,17 +824,17 @@
     <div class="hero">
       <p class="hero-kicker">México · 1887–1888 · 7 páginas en archivo</p>
       <h1>Memorias de la Sociedad Científica «Antonio Alzate»</h1>
-      <p class="lead">Edición abierta con la lámina original en primer plano, OCR reproducible con Tesseract 5.5.0 y transcripción corregida por humanos disponibles de forma independiente.</p>
+      <p class="lead">Edición abierta con la lámina original en primer plano, OCR reproducible con Tesseract 5.5.0 y transcripción corregida por humanos disponibles al lado de la imagen al abrirse.</p>
       <div class="hero-actions">
         <a href="#exposicion" class="btn-primary">Abrir la exposición</a>
         <a href="#historia-viva" class="btn-outline">Historia viva</a>
       </div>
     </div>
 
-    <!-- EXPOSICIÓN: IMAGEN PRIMERO + TEXTOS LADO A LADO -->
+    <!-- EXPOSICIÓN -->
     <section id="exposicion" class="reveal">
       <h2 class="section-title">Exposición</h2>
-      <p class="section-sub">Observa primero la página original y abre el texto crudo o el texto corregido; al abrirlos se muestran lado a lado.</p>
+      <p class="section-sub">Observa primero la imagen original; al apretar los botones de texto, las pestañas abiertas aparecen al lado de la imagen.</p>
 
       <div id="pagePills" class="page-pills" role="tablist" aria-label="Páginas del archivo"></div>
 
@@ -822,8 +845,25 @@
 
       <div id="pageInfoStrip" class="page-info-strip"></div>
 
-      <div class="expo-box">
-        <!-- 1. IMAGEN ORIGINAL -->
+      <!-- BOTONES AUTÓNOMOS -->
+      <div class="text-controls">
+        <div class="text-toggle-group">
+          <button type="button" class="mode-btn" id="btnOcr" aria-expanded="false" onclick="toggleDrawer('ocr')">
+            <span class="indicator"></span>
+            <span>Texto crudo (OCR)</span>
+            <span class="font-mono" id="ocrCount"></span>
+          </button>
+          <button type="button" class="mode-btn" id="btnCorr" aria-expanded="false" onclick="toggleDrawer('corr')">
+            <span class="indicator"></span>
+            <span>Texto corregido</span>
+            <span class="font-mono" id="corrCount"></span>
+          </button>
+        </div>
+        <span id="reviewBadge" class="status-pill"></span>
+      </div>
+
+      <!-- IMAGEN ORIGINAL + TEXTOS AL LADO -->
+      <div id="expoWorkspace" class="expo-workspace">
         <div class="image-stage">
           <div class="image-stage-top">
             <span class="image-stage-title">Imagen original</span>
@@ -837,25 +877,7 @@
           </div>
         </div>
 
-        <!-- 2. BOTONES AUTÓNOMOS -->
-        <div class="text-controls">
-          <div class="text-toggle-group">
-            <button type="button" class="mode-btn" id="btnOcr" aria-expanded="false" onclick="toggleDrawer('ocr')">
-              <span class="indicator"></span>
-              <span>Texto crudo (OCR)</span>
-              <span class="font-mono" id="ocrCount"></span>
-            </button>
-            <button type="button" class="mode-btn" id="btnCorr" aria-expanded="false" onclick="toggleDrawer('corr')">
-              <span class="indicator"></span>
-              <span>Texto corregido</span>
-              <span class="font-mono" id="corrCount"></span>
-            </button>
-          </div>
-          <span id="reviewBadge" class="status-pill"></span>
-        </div>
-
-        <!-- 3. TEXTOS LADO A LADO -->
-        <div id="drawersGrid" class="drawers-grid none-open">
+        <div id="sideTexts" class="side-texts">
           <article class="drawer-card panel-enter" id="drawerOcr" style="display:none;">
             <div class="drawer-head">
               <span>OCR crudo · Tesseract 5.5.0</span>
@@ -881,7 +903,7 @@
       <div id="notesBox" class="notes-box"></div>
     </section>
 
-    <!-- HISTORIA VIVA: LÍNEA DE TIEMPO + LUGARES + AUDITORÍA 1884 -->
+    <!-- HISTORIA VIVA -->
     <section id="historia-viva" class="reveal">
       <h2 class="section-title">Historia viva</h2>
       <p class="section-sub">Cronología del tomo, lugares citados en las memorias y verificación del pronóstico meteorológico de 1884.</p>
@@ -1103,7 +1125,8 @@
   }
 
   function syncDrawers() {
-    const grid = document.getElementById('drawersGrid');
+    const workspace = document.getElementById('expoWorkspace');
+    const side = document.getElementById('sideTexts');
     const dOcr = document.getElementById('drawerOcr');
     const dCorr = document.getElementById('drawerCorr');
     const bOcr = document.getElementById('btnOcr');
@@ -1118,7 +1141,8 @@
     bCorr.setAttribute('aria-expanded', String(drawersState.corr));
 
     const anyOpen = drawersState.ocr || drawersState.corr;
-    grid.classList.toggle('none-open', !anyOpen);
+    workspace.classList.toggle('has-side-texts', anyOpen);
+    side.classList.toggle('two-side-by-side', drawersState.ocr && drawersState.corr);
 
     if (drawersState.ocr) {
       dOcr.classList.remove('panel-enter');
