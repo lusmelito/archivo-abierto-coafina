@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivo Abierto — Sociedad Científica «Antonio Alzate» (1887)</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --card: #ffffff;
+      --ink: #1a1a1a;
+      --muted: #555555;
+      --border: #dcd9d0;
+      --accent: #1f4e5f;
+      --accent-soft: #eef5f7;
+      --ok: #1b6b3a;
+      --warn: #9a5b00;
+      --err: #a12626;
+      --highlight: #fff08a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      margin-top: 0;
+    }
+    header {
+      background: #161616;
+      color: #f7f5f0;
+      padding: 2.5rem 1.25rem 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      margin-bottom: 0.5rem;
+    }
+    header p {
+      color: #d6d3cb;
+      max-width: 780px;
+      margin: 0;
+    }
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    main { padding: 2rem 1.25rem 4rem; }
+    section { margin-bottom: 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.93rem;
+    }
+    .meta-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #efede7;
+    }
+    .meta-list li:last-child { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #e6f4ec;
+      color: var(--ok);
+    }
+    .badge.warn { background: #fff3df; color: var(--warn); }
+
+    /* Buscador y selector */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .toolbar input[type="search"], .toolbar select {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .toolbar input[type="search"] { flex: 1; min-width: 220px; }
+    .search-status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Comparador 3 columnas */
+    .comparator {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .comparator { grid-template-columns: 1fr; }
+    }
+    .pane {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .pane-head {
+      background: #f2f0ea;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pane-body {
+      padding: 1rem;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .pane-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e5e2d9;
+    }
+    pre.text-view {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    mark {
+      background: var(--highlight);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .error-note {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* Historia viva: Auditoría 1884 */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .kpi {
+      background: #f7f6f2;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .kpi strong {
+      display: block;
+      font-size: 1.75rem;
+      font-family: Georgia, serif;
+      color: var(--accent);
+    }
+    .kpi span { font-size: 0.85rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #f2f0ea; font-weight: 700; }
+    .res-ok { color: var(--ok); font-weight: 700; }
+    .res-emp { color: var(--warn); font-weight: 700; }
+    .res-err { color: var(--err); font-weight: 700; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .tabs button {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="tag">Hackathon CoAfina · Reto 03 · Ciencia Abierta</span>
+    <h1>Memorias de la Sociedad Científica «Antonio Alzate» (1887–1888)</h1>
+    <p>Rescate digital reproducible con OCR automatizado en GitHub Actions, corrección humana verificable y análisis histórico de datos meteorológicos, matemáticos y químicos del México decimonónico.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-links">
+      <a href="#visor">Visor y Comparador OCR</a>
+      <a href="#historia-viva">Historia Viva: Auditoría 1884</a>
+      <a href="#contexto">Contexto y Procedencia</a>
+      <a href="#metadatos">Metadatos y Reproducibilidad</a>
+    </div>
+    <a href="datos/metadatos.json" target="_blank">Ver metadatos.json ↗</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- VISOR Y COMPARADOR -->
+  <section id="visor">
+    <h2>1. Visor de páginas, buscador y comparador OCR</h2>
+    <p>Selecciona cualquiera de las 7 piezas procesadas para contrastar la imagen escaneada original, la salida cruda generada automáticamente por <strong>Tesseract 5.5.0</strong> y la transcripción corregida por humanos.</p>
+
+    <div class="toolbar">
+      <select id="pageSelect" aria-label="Seleccionar página"></select>
+      <input type="search" id="searchInput" placeholder="Buscar palabra en el texto (ej. barómetro, ozono, Bernouilli, Puebla, 1884)..." />
+    </div>
+    <div id="searchStatus" class="search-status"></div>
+
+    <div id="pageMeta" style="margin-bottom: 1rem;"></div>
+
+    <div class="comparator">
+      <div class="pane">
+        <div class="pane-head"><span>Imagen original</span><a id="imgLink" href="#" target="_blank">Abrir ↗</a></div>
+        <div class="pane-body"><img id="pageImg" src="" alt="Página histórica escaneada" /></div>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span>OCR crudo (Tesseract)</span><span id="ocrSize"></span></div>
+        <div class="pane-body"><pre id="ocrText" class="text-view">Cargando...</pre></div>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span>Texto corregido (Humano)</span><span id="corrBadge" class="badge"></span></div>
+        <div class="pane-body"><pre id="corrText" class="text-view">Cargando...</pre></div>
+      </div>
+    </div>
+
+    <div id="errorNote" class="error-note"></div>
+  </section>
+
+  <!-- HISTORIA VIVA -->
+  <section id="historia-viva">
+    <h2>2. Historia viva: Auditando un pronóstico meteorológico de 1884</h2>
+    <div class="card">
+      <p>En las páginas <strong>219 y 220</strong> del tomo, el profesor <strong>Benigno González</strong> (Observatorio del Colegio del Estado en Puebla) pone a prueba su método estadístico basado en seis años de mediciones diarias (1878–1883) para predecir si la humedad relativa de cada mes de <strong>1884</strong> sería mayor o menor que la de 1883. Además, descarta con rigor científico usar el barómetro para pronósticos anuales porque depende de fenómenos atmosféricos a gran distancia.</p>
+
+      <div class="kpi-row">
+        <div class="kpi"><strong>18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
+        <div class="kpi"><strong>8 / 12</strong><span>Aciertos en humedad máxima</span></div>
+        <div class="kpi"><strong>10 / 12</strong><span>Aciertos en humedad mínima</span></div>
+        <div class="kpi"><strong>2.169,7 m</strong><span>Altitud calculada del observatorio</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="active" onclick="renderAudit('max', this)">Humedad máxima (págs. 219–220)</button>
+        <button onclick="renderAudit('min', this)">Humedad mínima (pág. 220)</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mes</th>
+              <th>Pronóstico respecto a 1883</th>
+              <th>Valor obtenido en 1884</th>
+              <th>Verificación</th>
+            </tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXTO -->
+  <section id="contexto">
+    <h2>3. Contexto histórico y procedencia</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>La Sociedad Científica «Antonio Alzate»</h3>
+        <p>Fundada en octubre de 1884 en Ciudad de México por un grupo de jóvenes científicos dedicados a las ciencias de observación, la Sociedad publicó este primer tomo en 1887–1888 en la Imprenta del Gobierno en el Ex-Arzobispado. Las piezas rescatadas muestran su amplitud disciplinar: la <em>Introducción</em> de Miguel Pérez, la <em>Memoria sobre el Ozono</em> de Rafael Aguilar Santillán, el cálculo diferencial de Manuel Marroquín y Rivera, y la meteorología de Puebla de Benigno González.</p>
+        <p>Como dato de ciencia abierta latinoamericana, en la página 65 del mismo tomo consta que la Sociedad mantenía canje directo de publicaciones con revistas científicas de <strong>Caracas, Venezuela</strong> (<em>Gaceta Científica</em>, <em>El Ensayo Médico</em> y <em>La Unión Médica</em>).</p>
+      </div>
+      <div class="card">
+        <h3>El Observatorio del Colegio del Estado (Puebla)</h3>
+        <ul class="meta-list">
+          <li><strong>Ubicación:</strong> Callejón de Alatriste, Puebla, México (barómetro a 15,03 m sobre la banqueta).</li>
+          <li><strong>Coordenadas y altitud:</strong> Latitud 19° 2' 33" N; altitud calculada de 2.169,66 m s. n. m. mediante nivelación barométrica respecto a Ciudad de México.</li>
+          <li><strong>Rutina de medición:</strong> Tres lecturas diarias fijas (7:00 a. m., 2:00 p. m. y 9:00 p. m.) entre 1878 y 1884 con termómetro, barómetro y psicrómetro.</li>
+          <li><strong>Procedencia del escaneo:</strong> Ejemplar donado en 1890 a la <em>Library of the Museum of Comparative Zoölogy</em> (Harvard College), digitalizado en dominio público en Wikimedia Commons / Internet Archive.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- METADATOS -->
+  <section id="metadatos">
+    <h2>4. Metadatos y flujo reproducible</h2>
+    <div class="card">
+      <ul id="metaSummary" class="meta-list"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Publicado con licencia abierta <strong>CC0 1.0 Universal</strong> (original en <strong>Dominio público</strong>) · Repositorio reproducible en GitHub Pages.
+</footer>
+
+<script>
+  let metaData = null;
+  const cacheText = {};
+
+  const auditData = {
+    max: [
+      ["Enero", "menos que 89", 86, "Acierto"],
+      ["Febrero", "menos que 93", 80, "Acierto"],
+      ["Marzo", "menos que 87", 83, "Acierto"],
+      ["Abril", "más que 81", 81, "Empate"],
+      ["Mayo", "menos que 96", 84, "Acierto"],
+      ["Junio", "menos que 97", 91, "Acierto"],
+      ["Julio", "menos que 93", 88, "Acierto"],
+      ["Agosto", "más que 89", 89, "Empate"],
+      ["Septiembre", "más que 93", 92, "Fallo"],
+      ["Octubre", "más que 90", 92, "Acierto"],
+      ["Noviembre", "menos que 92", 93, "Fallo"],
+      ["Diciembre", "más que 89", 95, "Acierto"]
+    ],
+    min: [
+      ["Enero", "menos que 24", 22, "Acierto"],
+      ["Febrero", "menos que 23", 18, "Acierto"],
+      ["Marzo", "menos que 23", 11, "Acierto"],
+      ["Abril", "más que 16", 24, "Acierto"],
+      ["Mayo", "menos que 23", 17, "Acierto"],
+      ["Junio", "menos que 33", 20, "Acierto"],
+      ["Julio", "menos que 36", 35, "Acierto"],
+      ["Agosto", "más que 41", 31, "Fallo"],
+      ["Septiembre", "menos que 51", 42, "Acierto"],
+      ["Octubre", "más que 28", 31, "Acierto"],
+      ["Noviembre", "más que 27", 31, "Acierto"],
+      ["Diciembre", "menos que 23", 27, "Fallo"]
+    ]
+  };
+
+  function renderAudit(type, btn) {
+    if (btn) {
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const tbody = document.getElementById('auditBody');
+    tbody.innerHTML = auditData[type].map(([mes, pron, real, est]) => {
+      const cls = est === 'Acierto' ? 'res-ok' : est === 'Empate' ? 'res-emp' : 'res-err';
+      return `<tr><td>${mes}</td><td>${pron}</td><td>se obtuvo ${real}</td><td class="${cls}">${est}</td></tr>`;
+    }).join('');
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function highlightText(text, query) {
+    const safe = escapeHtml(text);
+    if (!query) return safe;
+    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${escapedQuery})`, 'gi');
+    return safe.replace(regex, '<mark>$1</mark>');
+  }
+
+  async function fetchText(path) {
+    if (!path) return "(Sin archivo corregido todavía)";
+    if (cacheText[path]) return cacheText[path];
+    try {
+      const res = await fetch(`datos/${encodeURI(path)}`);
+      if (!res.ok) throw new Error();
+      const txt = await res.text();
+      cacheText[path] = txt;
+      return txt;
+    } catch {
+      return `No se pudo cargar datos/${path}`;
+    }
+  }
+
+  async function loadPage(index) {
+    const p = metaData.paginas[index];
+    const query = document.getElementById('searchInput').value.trim();
+
+    document.getElementById('pageMeta').innerHTML = `
+      <strong>${p.seccion_articulo}</strong> — ${p.autor} · <em>Págs. impresas: ${p.paginas_impresas}</em>
+    `;
+    const imgPath = `datos/${encodeURI(p.archivo_imagen)}`;
+    document.getElementById('pageImg').src = imgPath;
+    document.getElementById('imgLink').href = imgPath;
+
+    const badge = document.getElementById('corrBadge');
+    badge.textContent = p.estado_revision;
+    badge.className = p.estado_revision.includes('Revisada') ? 'badge' : 'badge warn';
+
+    document.getElementById('errorNote').innerHTML = `<strong>Observaciones del OCR:</strong> ${p.errores_ocr_observados}`;
+
+    const [ocr, corr] = await Promise.all([
+      fetchText(p.archivo_ocr),
+      fetchText(p.archivo_corregido)
+    ]);
+
+    document.getElementById('ocrText').innerHTML = highlightText(ocr, query);
+    document.getElementById('corrText').innerHTML = highlightText(corr, query);
+  }
+
+  async function runGlobalSearch() {
+    const query = document.getElementById('searchInput').value.trim();
+    const status = document.getElementById('searchStatus');
+    const select = document.getElementById('pageSelect');
+    await loadPage(select.value);
+
+    if (!query) {
+      status.textContent = "";
+      return;
+    }
+    const matches = [];
+    for (let i = 0; i < metaData.paginas.length; i++) {
+      const p = metaData.paginas[i];
+      const txt = await fetchText(p.archivo_corregido || p.archivo_ocr);
+      if (txt.toLowerCase().includes(query.toLowerCase())) {
+        matches.push(`${p.id} (pág. ${p.paginas_impresas})`);
+      }
+    }
+    status.textContent = matches.length
+      ? `Coincidencias encontradas en: ${matches.join(', ')}.`
+      : `Sin coincidencias para «${query}» en las transcripciones.`;
+  }
+
+  async function init() {
+    renderAudit('max');
+    try {
+      const res = await fetch('datos/metadatos.json');
+      metaData = await res.json();
+
+      const select = document.getElementById('pageSelect');
+      metaData.paginas.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${p.id} — ${p.seccion_articulo} (pág. ${p.paginas_impresas})`;
+        select.appendChild(opt);
+      });
+
+      document.getElementById('metaSummary').innerHTML = `
+        <li><strong>Documento:</strong> ${metaData.titulo_documento}</li>
+        <li><strong>Imprenta:</strong> ${metaData.imprenta}</li>
+        <li><strong>Fuente original:</strong> <a href="${metaData.url_fuente}" target="_blank">${metaData.fuente_archivo} ↗</a></li>
+        <li><strong>Licencias:</strong> Original en ${metaData.licencia_original} · Repositorio bajo ${metaData.licencia_repositorio}</li>
+        <li><strong>Flujo OCR:</strong> ${metaData.flujo_ocr.motor} (${metaData.flujo_ocr.version}, idioma <code>${metaData.flujo_ocr.idioma}</code>) ejecutado vía ${metaData.flujo_ocr.automatizacion}</li>
+        <li><strong>Uso propuesto:</strong> ${metaData.uso_propuesto}</li>
+      `;
+
+      select.addEventListener('change', () => loadPage(select.value));
+      document.getElementById('searchInput').addEventListener('input', runGlobalSearch);
+      loadPage(0);
+    } catch (e) {
+      document.getElementById('ocrText').textContent = 'Error cargando datos/metadatos.json. Verifica que el archivo exista y sea un JSON válido.';
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>
