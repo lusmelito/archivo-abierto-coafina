@@ -1,0 +1,108 @@
+43
+Sustituyendo en la (4) el yalor dado por la (5), tendremos :
+
+pl y ae
+E. A ote ace)
+
+Sustituyendo en la (3) los valores dados por la (5) y la (8):
+
+pa dt
+
+> dt
+O66cococd ete.
+_Haciendo las op á indicadas y reduciendo:
+Ey) e dy s
+(2) <A e =osososos TN E)
+
+Sustituyendo en la ecuación (2) los valores dados por las (5),
+), (7) resultará:
+
+Ey o. by .
+= e LES 3 =o00000 eto Jo Hz
+
+Por último sustituyendo en la fórmula de Maclaurin, los var
+Joves dados por las ecuaciones (5), (6), (7) y (8), obtendremos:
+
+Py
+E
+
+r
+E 45
+
+magnitudes desconocidas son, pies, funciones de las conocidas.
+Si estas últimas son constantes, las primeras tasbión se pro-
+sentarán como constantes. Así, por ejemplo, el valor 2 x y de la
+circunferencia del círculo ouyo radio es », es una cantidad cons-
+tante por dependor de r quo es una cantidad constante para un
+círculo dado. Poro hay otras que por depender de un elemen:
+to vaniablo so presentan bajo una forma capaz de tomar diver-
+sos valores para los distintos valores que puedan atribuizao al
+elemento variablo del enal dependen. La longitud del arco de
+una curva comprendida entre el ejo de las y y ma ordenada
+cualquiera, es una maguitud de esta última elase, puesto que
+además de depender de las magnitudes constantes de las líneas
+que esracterizan á la cuya dada, debe variar con las coorde-
+nadas de su extremidad. Las magnitudes de la 1% elaso pueden
+deducirse delas de las últimas, pues basta para esto atribuir de-
+terminado valor á los elementos yariablos de que deponden. Si
+suponemos, por ejemplo, el caso de uu círculo roforido 4 un diá
+
+jaetro y 4 la tangente que pasa por su extremidad, y buscamos
+la expresión de la longitud de un arco comprendido entro el ori-
+gen y un punto exalquiora do la eusva, osta expresión como di-
+jimos, deba depender de luz coordenadas de esto punto y dobo
+ser por lo mismo una expresión variable, pero si este puto coju-
+vida con Jr otra extremidad del diámetro que sirve de ejo delas
+x, entonces el arco se ha convertido cu una semicirennfaren-
+cia, y an valor depondeyá del que tengan las coordonadas de la
+oxtromidad del diguclro (x=2x, y=0), que por ser constantes
+atribuyen este mismo carácter á la expresión do la longitud de
+la somicireunforencia. Así, pues, se puede decir que el objoto
+final do todos los problemas geométricos es la investigación de
+expresiones de la forma
+
+M=t(2y,-.2, 0)
+
+siendo 2, y, cto, los diversos elementos variables, y represon-
+tando as D, oto, las magnitudes constantes que caracterizan á la
+Xnen, á la suporficie 6 al volumen que so considera.
+
+44
+que convenientemente simplificada nos dará:
+
+acól_ M 6E
+Na
+
+Bo
+pa EE Adoos
+
+Mas como (y) es independiente de z y por lo mismo constan-
+te, podemos representarla por C, y tendremos;
+
+jórmula que fué encontrada por Bernoulli, y que presta impor-
+tantísimos servicios, puesto que permite conocer la función de
+que proviene un cveliciente diferencial dado.
+
+Aplicaciones geométricas del estudio anterior.
+
+Hemos visto ya cómo el cocticiente diferencial se llegaba á
+conocer, tratándose de una función algebraica, buscando el coc-
+fciento de la primera potencia de á en el desarrollo de dicha
+función que correspoude á un valor x-+h de la variable; y vi-
+mos también cómo esta regla, tratándose de una función geo-
+métrica equivalía á la investigación de la cotaugente del ángulo
+que con el oje de las y forma la tangente en un punto cualquiera
+de la curva que vepresenta la función. Esta regla gonoral nos
+permite encontrar siompre el coeficionte diferencial que corres-
+pondo á una función geomótrica dada, pero hay muchos casos
+en que se puede simpli igación de dicho coefici
+to, sin que haya entonces necesidad de buscar la expresión ge-
+peral de la cotangente, bastando para esto rocwrir á un artifi-
+cio general y sencillo. Entremos en algunos detalles.
+
+El objeto general de todos Jos problemas de la Geometría es
+buscar unas magnitudes por medio del conocimiento que se tie-
+ne de otras, ligadas con las primeras por ciertas rolaciones. Las
+
+r la in
+
