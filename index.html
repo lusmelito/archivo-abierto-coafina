@@ -3,56 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archivo Abierto — Sociedad Científica «Antonio Alzate» (1887)</title>
+  <title>Archivo Abierto · Sociedad Científica «Antonio Alzate» (1887–1888)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ee;
-      --bg-elevated: #fffdf9;
-      --card: #ffffff;
-      --ink: #17181a;
-      --muted: #585c63;
-      --border: #dfd9cb;
-      --border-strong: #c8c0ae;
-      --accent: #194a5a;
-      --accent-soft: #e9f2f5;
-      --gold: #8c6223;
-      --ok: #1b6b3a;
-      --ok-soft: #e6f4ec;
-      --warn: #9a5b00;
-      --warn-soft: #fff3df;
-      --err: #a12626;
-      --err-soft: #fdeaea;
-      --highlight: #ffe875;
-      --shadow-sm: 0 2px 8px rgba(23, 24, 26, 0.04);
-      --shadow-md: 0 10px 28px rgba(23, 24, 26, 0.08);
+      --radius: 0.5rem;
+      --background: oklch(0.975 0.012 110);
+      --foreground: oklch(0.32 0.06 155);
+      --card: oklch(0.99 0.008 100);
+      --card-foreground: oklch(0.32 0.06 155);
+      --primary: oklch(0.45 0.09 150);
+      --primary-foreground: oklch(0.98 0.012 100);
+      --secondary: oklch(0.92 0.035 135);
+      --secondary-foreground: oklch(0.32 0.06 155);
+      --muted: oklch(0.94 0.022 120);
+      --muted-foreground: oklch(0.5 0.045 150);
+      --accent: oklch(0.72 0.11 125);
+      --accent-foreground: oklch(0.25 0.05 150);
+      --border: oklch(0.86 0.035 130);
+      --input: oklch(0.86 0.035 130);
+      --ring: oklch(0.55 0.09 145);
+      --paper: oklch(0.955 0.025 95);
+      --highlight: oklch(0.88 0.11 120);
+      --ok-bg: oklch(0.93 0.045 150);
+      --ok-fg: oklch(0.34 0.09 152);
+      --warn-bg: oklch(0.95 0.05 85);
+      --warn-fg: oklch(0.46 0.1 72);
+      --err-bg: oklch(0.94 0.045 28);
+      --err-fg: oklch(0.45 0.14 28);
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-serif: "Source Serif 4", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; border-color: var(--border); }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(25, 74, 90, 0.06), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(140, 98, 35, 0.05), transparent 38%),
-        var(--bg);
-      color: var(--ink);
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-serif);
       line-height: 1.65;
+      background-image: radial-gradient(circle at 20% 0%, color-mix(in oklab, var(--secondary) 60%, transparent), transparent 50%);
       overflow-x: hidden;
     }
 
     h1, h2, h3 {
-      font-family: "Newsreader", Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
       margin-top: 0;
-      color: var(--ink);
+      color: var(--foreground);
     }
+
+    .font-mono { font-family: var(--font-mono); }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
@@ -60,19 +67,14 @@
     }
 
     @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
       to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
 
     .reveal.is-visible {
@@ -81,12 +83,12 @@
     }
 
     .panel-enter {
-      animation: panelReveal 0.32s var(--ease-out) both;
+      animation: panelReveal 0.3s var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .reveal.is-visible, .panel-enter, header .tag::before {
+      .reveal, .reveal.is-visible, .panel-enter {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
@@ -94,219 +96,255 @@
       }
     }
 
-    /* Header */
-    header {
-      position: relative;
-      background: linear-gradient(135deg, #121518 0%, #19242b 58%, #1f3942 100%);
-      color: #f8f6f0;
-      padding: 2.8rem 1.25rem 2.3rem;
-      border-bottom: 3px solid var(--gold);
-      overflow: hidden;
-    }
-
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-      background-size: 22px 22px;
-      pointer-events: none;
+    /* Header estilo Archivo Abierto */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklab, var(--background) 86%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .wrap {
       max-width: 1120px;
       margin: 0 auto;
-      position: relative;
-      z-index: 1;
+      padding: 0 1.5rem;
     }
 
-    header .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f3efe4;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-      animation: fadeUp 0.55s var(--ease-out) both;
-    }
-
-    header .tag::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #7ad39c;
-      animation: pulseDot 2.4s ease-in-out infinite;
-    }
-
-    header h1 {
-      color: #ffffff;
-      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-      line-height: 1.15;
-      margin-bottom: 0.6rem;
-      animation: fadeUp 0.65s 0.08s var(--ease-out) both;
-    }
-
-    header p {
-      color: #d6d9dd;
-      max-width: 760px;
-      margin: 0;
-      animation: fadeUp 0.65s 0.16s var(--ease-out) both;
-    }
-
-    /* Nav */
-    nav {
-      background: rgba(255, 253, 249, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow-sm);
-    }
-
-    nav .wrap {
+    .header-inner {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.7rem 1.25rem;
       align-items: center;
       justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 1.3rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      position: relative;
-      color: var(--ink);
+    .brand {
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.2rem 0;
-      transition: color 0.2s ease;
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
     }
 
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 2px;
-      background: var(--accent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease-out);
+    .brand em { font-style: italic; font-weight: 500; }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    nav a:hover { color: var(--accent); }
-    nav a:hover::after { transform: scaleX(1); }
-
-    .json-pill {
-      background: var(--accent-soft);
-      color: var(--accent) !important;
-      padding: 0.32rem 0.7rem !important;
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--foreground);
+      padding: 0.42rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.82rem !important;
-      border: 1px solid rgba(25, 74, 90, 0.16);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .json-pill::after { display: none; }
-    .json-pill:hover { background: #dcebf0; }
+    .nav-pills a:hover {
+      background: var(--secondary);
+      color: var(--primary);
+    }
 
-    main { padding: 2.2rem 1.25rem 4rem; }
-    section { margin-bottom: 3.2rem; }
-    .section-head { margin-bottom: 1rem; }
-    .section-head p { margin: 0.25rem 0 0; color: var(--muted); max-width: 780px; }
+    /* Portada / Hero */
+    .hero {
+      padding: 3.5rem 0 2.25rem;
+      animation: fadeUp 0.65s var(--ease-out) both;
+    }
 
-    /* Controles de página y búsqueda */
-    .toolbar {
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted-foreground);
+      margin: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.2vw, 4.2rem);
+      line-height: 1.06;
+      color: var(--primary);
+      margin: 0.65rem 0 0;
+    }
+
+    .hero .lead {
+      margin: 1.15rem 0 0;
+      max-width: 44rem;
+      font-size: 1.18rem;
+      line-height: 1.6;
+      color: var(--foreground);
+    }
+
+    .hero-actions {
+      margin-top: 1.85rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 0.75rem;
       align-items: center;
-      background: var(--bg-elevated);
-      padding: 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-sm);
     }
 
-    .toolbar select,
-    .toolbar input[type="search"] {
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      font-size: 0.93rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--primary);
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.93;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background: transparent;
+      color: var(--primary);
+      padding: 0.72rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--primary);
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    section {
+      padding: 2.25rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-sub {
+      color: var(--muted-foreground);
+      margin: 0 0 1.25rem;
+    }
+
+    /* Selector y buscador */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .page-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .page-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .page-pill:hover {
+      border-color: var(--primary);
+      background: var(--secondary);
+    }
+
+    .page-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 230px;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--input);
+      border-radius: 999px;
+      padding: 0.65rem 1.25rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .toolbar select:focus,
-    .toolbar input[type="search"]:focus {
+    .search-input:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(25, 74, 90, 0.14);
-    }
-
-    .toolbar input[type="search"] {
-      flex: 1;
-      min-width: 220px;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 25%, transparent);
     }
 
     .search-status {
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted-foreground);
       margin-bottom: 1rem;
-      min-height: 1.25em;
+      min-height: 1.2em;
     }
 
-    .page-meta-banner {
-      background: var(--bg-elevated);
+    .page-info-strip {
+      background: var(--paper);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      padding: 0.8rem 1.05rem;
-      border-radius: 8px;
+      border-radius: var(--radius);
+      padding: 0.85rem 1.15rem;
       margin-bottom: 1.15rem;
-      font-size: 0.94rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
+      font-size: 0.96rem;
     }
 
-    /* Escenario principal: Imagen original primero */
-    .viewer-stage {
+    /* Escenario: Imagen original primero + botones autónomos */
+    .expo-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
+      border-radius: calc(var(--radius) + 4px);
       overflow: hidden;
+      box-shadow: 0 8px 26px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
-    .image-hero {
-      padding: 1.25rem;
-      background: #fbf9f4;
+    .image-stage {
+      padding: 1.35rem;
+      background: color-mix(in oklab, var(--paper) 65%, var(--card));
       border-bottom: 1px solid var(--border);
     }
 
-    .image-hero-bar {
+    .image-stage-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -315,59 +353,58 @@
       margin-bottom: 0.9rem;
     }
 
-    .image-hero-bar .label {
-      font-family: "Newsreader", Georgia, serif;
+    .image-stage-title {
+      font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--foreground);
     }
 
-    .image-hero-bar .actions {
+    .stage-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
-    .btn-ghost {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
+    .btn-soft {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 0.42rem 0.78rem;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: all 0.2s var(--ease-out);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
+    .btn-soft:hover {
+      background: var(--secondary);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .image-frame {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
       display: flex;
       justify-content: center;
       align-items: center;
-      background: #efeae0;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      min-height: 320px;
+      min-height: 300px;
     }
 
     .image-frame img {
       max-width: 100%;
-      width: auto;
       max-height: 760px;
       height: auto;
       display: block;
       border-radius: 4px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
-      transition: transform 0.35s var(--ease-out);
+      box-shadow: 0 10px 26px color-mix(in oklab, var(--foreground) 16%, transparent);
+      cursor: zoom-in;
+      transition: transform 0.3s var(--ease-out);
     }
 
     .image-frame img.zoomed {
@@ -376,129 +413,123 @@
       cursor: zoom-out;
     }
 
-    .image-frame img:not(.zoomed) {
-      cursor: zoom-in;
-    }
-
     /* Botones autónomos de texto */
-    .text-switcher {
-      padding: 1.15rem 1.25rem;
-      background: var(--bg-elevated);
+    .text-controls {
+      padding: 1.1rem 1.35rem;
+      background: var(--card);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    .text-buttons {
+    .text-toggle-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
     }
 
-    .toggle-btn {
+    .mode-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.62rem 1.05rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
       cursor: pointer;
-      transition: all 0.22s var(--ease-out);
+      transition: all 0.2s var(--ease-out);
     }
 
-    .toggle-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .mode-btn:hover {
+      border-color: var(--primary);
+      background: var(--secondary);
     }
 
-    .toggle-btn.is-open {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(25, 74, 90, 0.22);
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
     }
 
-    .toggle-btn .dot {
+    .mode-btn .indicator {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #b5afa2;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      background: var(--muted-foreground);
+      opacity: 0.45;
     }
 
-    .toggle-btn.is-open .dot {
-      background: #8be2ab;
-      transform: scale(1.15);
+    .mode-btn.active .indicator {
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+    }
+
+    .status-pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-fg);
     }
 
     /* Cajones autónomos de texto */
-    .autonomous-drawers {
+    .drawers-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1rem;
-      padding: 0 1.25rem 1.25rem;
-      background: var(--bg-elevated);
+      padding: 0 1.35rem 1.35rem;
+      background: var(--card);
     }
 
-    .autonomous-drawers:empty {
-      display: none;
-      padding: 0;
-    }
-
-    .autonomous-drawers.both-open {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .drawers-grid:empty { display: none; padding: 0; }
+    .drawers-grid.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     @media (max-width: 860px) {
-      .autonomous-drawers.both-open {
-        grid-template-columns: 1fr;
-      }
+      .drawers-grid.two-cols { grid-template-columns: 1fr; }
     }
 
-    .drawer {
-      background: var(--card);
-      border: 1px solid var(--border-strong);
-      border-radius: 9px;
+    .drawer-card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
     }
 
     .drawer-head {
-      background: #f3f0e8;
-      padding: 0.65rem 0.9rem;
+      background: var(--paper);
       border-bottom: 1px solid var(--border);
+      padding: 0.65rem 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--foreground);
     }
 
     .drawer-close {
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--ink);
-      border-radius: 5px;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.78rem;
-      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 6px;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       cursor: pointer;
-      transition: background-color 0.18s ease;
     }
 
-    .drawer-close:hover {
-      background: #e6e1d5;
-    }
+    .drawer-close:hover { background: var(--secondary); }
 
     .drawer-body {
       padding: 1rem;
@@ -506,364 +537,357 @@
       overflow-y: auto;
     }
 
-    pre.text-view {
+    pre.doc-pre {
       margin: 0;
       white-space: pre-wrap;
       word-wrap: break-word;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.83rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--foreground);
+    }
+
+    pre.doc-pre.mono-ocr {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       line-height: 1.6;
-      color: #202328;
     }
 
     mark {
       background: var(--highlight);
-      color: #111;
-      padding: 1px 3px;
-      border-radius: 3px;
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 2px;
     }
 
-    .error-note {
-      margin-top: 1.1rem;
-      padding: 0.9rem 1.1rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(25, 74, 90, 0.16);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      font-size: 0.91rem;
+    .notes-box {
+      margin-top: 1rem;
+      background: var(--paper);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.94rem;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.22rem 0.62rem;
-      border-radius: 999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .badge.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    /* Resto de secciones */
+    /* Tarjetas, Historia viva y Metadatos */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.55rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s ease;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
     }
 
-    .meta-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      font-size: 0.93rem;
-    }
-
-    .meta-list li {
-      padding: 0.55rem 0;
-      border-bottom: 1px solid #efece4;
-    }
-
-    .meta-list li:last-child { border-bottom: none; }
-
-    .kpi-row {
+    .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 1rem;
-      margin: 1.15rem 0 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.4rem;
     }
 
     .kpi {
-      background: linear-gradient(180deg, #fbfaf6 0%, #f3efe4 100%);
+      background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.05rem;
+      border-radius: var(--radius);
+      padding: 1rem;
       text-align: center;
-      transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
-    }
-
-    .kpi:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
     }
 
     .kpi strong {
       display: block;
-      font-size: 1.75rem;
-      font-family: "Newsreader", Georgia, serif;
-      color: var(--accent);
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: var(--primary);
     }
 
-    .kpi span { font-size: 0.84rem; color: var(--muted); }
+    .kpi span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted-foreground);
+    }
 
-    .tabs {
+    .audit-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1rem;
     }
 
-    .tabs button {
-      padding: 0.5rem 0.95rem;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--ink);
-      border-radius: 6px;
+    .audit-tabs button {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
       cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s var(--ease-out);
     }
 
-    .tabs button:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .tabs button.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+    .audit-tabs button.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.91rem;
+      font-size: 0.92rem;
     }
 
     th, td {
-      padding: 0.62rem 0.75rem;
+      padding: 0.6rem 0.75rem;
       border-bottom: 1px solid var(--border);
       text-align: left;
     }
 
-    th { background: #f3f0e8; font-weight: 700; }
-    tbody tr:hover { background: #faf8f2; }
+    th {
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
 
-    .pill-status {
-      display: inline-block;
+    .tag-res {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       padding: 0.16rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
     }
 
-    .res-ok { background: var(--ok-soft); color: var(--ok); }
-    .res-emp { background: var(--warn-soft); color: var(--warn); }
-    .res-err { background: var(--err-soft); color: var(--err); }
+    .res-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .res-emp { background: var(--warn-bg); color: var(--warn-fg); }
+    .res-err { background: var(--err-bg); color: var(--err-fg); }
 
-    footer {
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .meta-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-list li:last-child { border-bottom: none; }
+
+    footer.site-footer {
+      margin-top: 3.5rem;
       border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 1.65rem 1.25rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      text-align: center;
+      background: color-mix(in oklab, var(--secondary) 40%, transparent);
+      padding: 2rem 0;
+      font-size: 0.9rem;
+      color: var(--muted-foreground);
     }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-inner a { color: var(--primary); }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <span class="tag">Hackathon CoAfina · Reto 03 · Ciencia Abierta</span>
-    <h1>Memorias de la Sociedad Científica «Antonio Alzate» (1887–1888)</h1>
-    <p>Explora primero la lámina histórica original y abre de forma independiente el texto crudo de Tesseract 5.5.0 o la transcripción corregida por humanos.</p>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand">Archivo <em>Abierto</em></a>
+    <nav class="nav-pills" aria-label="Navegación principal">
+      <a href="#exposicion">Exposición</a>
+      <a href="#historia-viva">Historia viva</a>
+      <a href="#contexto">Contexto</a>
+      <a href="#metadatos">Metadatos</a>
+    </nav>
   </div>
 </header>
 
-<nav>
+<main>
   <div class="wrap">
-    <div class="nav-links">
-      <a href="#visor">Imagen y Textos</a>
-      <a href="#historia-viva">Historia Viva: Auditoría 1884</a>
-      <a href="#contexto">Contexto y Procedencia</a>
-      <a href="#metadatos">Metadatos</a>
+    <div class="hero">
+      <p class="hero-kicker">México · 1887–1888 · 7 páginas en archivo</p>
+      <h1>Memorias de la Sociedad Científica «Antonio Alzate»</h1>
+      <p class="lead">Edición abierta con la lámina original en primer plano, OCR reproducible con Tesseract 5.5.0 y transcripción corregida por humanos accesibles de forma independiente.</p>
+      <div class="hero-actions">
+        <a href="#exposicion" class="btn-primary">Abrir la exposición</a>
+        <a href="#historia-viva" class="btn-outline">Historia viva</a>
+      </div>
     </div>
-    <a class="json-pill" href="datos/metadatos.json" target="_blank">Ver metadatos.json ↗</a>
+
+    <!-- EXPOSICIÓN: IMAGEN PRIMERO + BOTONES AUTÓNOMOS -->
+    <section id="exposicion" class="reveal">
+      <h2 class="section-title">Exposición</h2>
+      <p class="section-sub">Observa primero la página original y abre por separado el texto crudo o el texto corregido.</p>
+
+      <div id="pagePills" class="page-pills" role="tablist" aria-label="Páginas del archivo"></div>
+
+      <div class="controls-bar">
+        <input type="search" id="searchInput" class="search-input" placeholder="Buscar palabras en el archivo (ej.: barómetro, ozono, Puebla, humedad, 1884)..." />
+      </div>
+      <div id="searchStatus" class="search-status" aria-live="polite"></div>
+
+      <div id="pageInfoStrip" class="page-info-strip"></div>
+
+      <div class="expo-box">
+        <!-- 1. IMAGEN ORIGINAL -->
+        <div class="image-stage">
+          <div class="image-stage-top">
+            <span class="image-stage-title">Imagen original</span>
+            <div class="stage-actions">
+              <button type="button" class="btn-soft" id="zoomBtn" onclick="toggleZoom()">Ampliar / Ajustar</button>
+              <a id="imgExternal" class="btn-soft" href="#" target="_blank">Abrir imagen ↗</a>
+            </div>
+          </div>
+          <div class="image-frame">
+            <img id="pageImg" src="" alt="Página histórica original" onclick="toggleZoom()" />
+          </div>
+        </div>
+
+        <!-- 2. BOTONES AUTÓNOMOS -->
+        <div class="text-controls">
+          <div class="text-toggle-group">
+            <button type="button" class="mode-btn" id="btnOcr" aria-expanded="false" onclick="toggleDrawer('ocr')">
+              <span class="indicator"></span>
+              <span>Texto crudo (OCR)</span>
+              <span class="font-mono" id="ocrCount"></span>
+            </button>
+            <button type="button" class="mode-btn" id="btnCorr" aria-expanded="false" onclick="toggleDrawer('corr')">
+              <span class="indicator"></span>
+              <span>Texto corregido</span>
+              <span class="font-mono" id="corrCount"></span>
+            </button>
+          </div>
+          <span id="reviewBadge" class="status-pill"></span>
+        </div>
+
+        <!-- 3. PANELES DESPLEGABLES INDEPENDIENTES -->
+        <div id="drawersGrid" class="drawers-grid">
+          <article class="drawer-card panel-enter" id="drawerOcr" style="display:none;">
+            <div class="drawer-head">
+              <span>OCR crudo · Tesseract 5.5.0</span>
+              <button type="button" class="drawer-close" onclick="toggleDrawer('ocr')">Ocultar</button>
+            </div>
+            <div class="drawer-body">
+              <pre id="ocrPre" class="doc-pre mono-ocr">Cargando...</pre>
+            </div>
+          </article>
+
+          <article class="drawer-card panel-enter" id="drawerCorr" style="display:none;">
+            <div class="drawer-head">
+              <span>Texto corregido · Revisión humana</span>
+              <button type="button" class="drawer-close" onclick="toggleDrawer('corr')">Ocultar</button>
+            </div>
+            <div class="drawer-body">
+              <pre id="corrPre" class="doc-pre">Cargando...</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="notesBox" class="notes-box"></div>
+    </section>
+
+    <!-- HISTORIA VIVA -->
+    <section id="historia-viva" class="reveal">
+      <h2 class="section-title">Historia viva</h2>
+      <p class="section-sub">Verificación de las predicciones de humedad de Benigno González en Puebla para 1884 (págs. 219–220).</p>
+
+      <div class="card">
+        <p>A partir de seis años de observaciones diarias (1878–1883) en el Observatorio del Colegio del Estado en Puebla, el profesor Benigno González pronosticó si la humedad relativa de cada mes de <strong>1884</strong> superaría o quedaría por debajo de 1883.</p>
+
+        <div class="kpis">
+          <div class="kpi"><strong data-count="18" data-suffix=" / 24">18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
+          <div class="kpi"><strong data-count="8" data-suffix=" / 12">8 / 12</strong><span>Humedad máxima</span></div>
+          <div class="kpi"><strong data-count="10" data-suffix=" / 12">10 / 12</strong><span>Humedad mínima</span></div>
+          <div class="kpi"><strong>2.169,7 m</strong><span>Altitud observatorio</span></div>
+        </div>
+
+        <div class="audit-tabs">
+          <button type="button" class="active" onclick="renderAudit('max', this)">Humedad máxima</button>
+          <button type="button" onclick="renderAudit('min', this)">Humedad mínima</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Pronóstico vs. 1883</th>
+                <th>Dato 1884</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="auditTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXTO -->
+    <section id="contexto" class="reveal">
+      <h2 class="section-title">Contexto</h2>
+      <p class="section-sub">Procedencia del ejemplar y actividad científica registrada en el tomo.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sociedad Científica «Antonio Alzate»</h3>
+          <p>Fundada en octubre de 1884 en Ciudad de México, publicó este primer tomo en 1887–1888 en la Imprenta del Gobierno en el Ex-Arzobispado, reuniendo trabajos de meteorología, química del ozono, cálculo diferencial y divulgación científica.</p>
+          <p>En la página 65 del tomo se registra el canje de publicaciones con revistas científicas de <strong>Caracas, Venezuela</strong> (<em>Gaceta Científica</em>, <em>El Ensayo Médico</em> y <em>La Unión Médica</em>).</p>
+        </div>
+        <div class="card">
+          <h3>Observatorio de Puebla y procedencia</h3>
+          <ul class="meta-list">
+            <li><strong>Sede:</strong> Callejón de Alatriste, Colegio del Estado, Puebla.</li>
+            <li><strong>Registro:</strong> Tres lecturas diarias (7 a. m., 2 p. m. y 9 p. m.) con termómetro, barómetro y psicrómetro.</li>
+            <li><strong>Ejemplar digitalizado:</strong> Donado en 1890 a la <em>Library of the Museum of Comparative Zoölogy</em> (Harvard College), disponible en Wikimedia Commons / Internet Archive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- METADATOS -->
+    <section id="metadatos" class="reveal">
+      <h2 class="section-title">Metadatos y reproducibilidad</h2>
+      <p class="section-sub">Estructura cargada directamente desde <code>datos/metadatos.json</code>.</p>
+      <div class="card">
+        <ul id="metaList" class="meta-list"></ul>
+      </div>
+    </section>
   </div>
-</nav>
-
-<main class="wrap">
-
-  <!-- VISOR PRINCIPAL: IMAGEN PRIMERO + BOTONES AUTÓNOMOS -->
-  <section id="visor" class="reveal">
-    <div class="section-head">
-      <h2>1. Explorador de página original y transcripciones</h2>
-      <p>La imagen escaneada se muestra en primer plano. Usa los botones inferiores para abrir o cerrar el texto crudo y el texto corregido por separado o lado a lado.</p>
-    </div>
-
-    <div class="toolbar">
-      <select id="pageSelect" aria-label="Seleccionar página"></select>
-      <input type="search" id="searchInput" placeholder="Buscar palabra en las transcripciones (ej. barómetro, ozono, Bernouilli, Puebla, 1884)..." />
-    </div>
-    <div id="searchStatus" class="search-status" aria-live="polite"></div>
-
-    <div id="pageMeta" class="page-meta-banner"></div>
-
-    <div class="viewer-stage">
-      <!-- 1. IMAGEN ORIGINAL -->
-      <div class="image-hero">
-        <div class="image-hero-bar">
-          <span class="label">Imagen original de la página</span>
-          <div class="actions">
-            <button type="button" class="btn-ghost" id="zoomBtn" onclick="toggleZoom()">Ampliar / Ajustar</button>
-            <a id="imgLink" class="btn-ghost" href="#" target="_blank">Abrir imagen en pestaña nueva ↗</a>
-          </div>
-        </div>
-        <div class="image-frame">
-          <img id="pageImg" src="" alt="Página histórica escaneada" onclick="toggleZoom()" />
-        </div>
-      </div>
-
-      <!-- 2. BOTONES AUTÓNOMOS PARA ABRIR / CERRAR CADA TEXTO -->
-      <div class="text-switcher">
-        <div class="text-buttons">
-          <button type="button" class="toggle-btn" id="btnOcr" aria-expanded="false" onclick="toggleDrawer('ocr')">
-            <span class="dot"></span>
-            <span>Texto crudo (OCR)</span>
-            <small id="ocrMetaLabel" style="opacity:0.75;"></small>
-          </button>
-
-          <button type="button" class="toggle-btn" id="btnCorr" aria-expanded="false" onclick="toggleDrawer('corr')">
-            <span class="dot"></span>
-            <span>Texto corregido</span>
-            <small id="corrMetaLabel" style="opacity:0.75;"></small>
-          </button>
-        </div>
-        <span id="corrBadge" class="badge"></span>
-      </div>
-
-      <!-- 3. CAJONES AUTÓNOMOS (SE MUESTRAN SOLO SI SE ABREN) -->
-      <div id="drawersContainer" class="autonomous-drawers">
-        <article class="drawer panel-enter" id="drawerOcr" style="display:none;">
-          <div class="drawer-head">
-            <span>OCR crudo · Tesseract 5.5.0</span>
-            <button type="button" class="drawer-close" onclick="toggleDrawer('ocr')">Cerrar ✕</button>
-          </div>
-          <div class="drawer-body">
-            <pre id="ocrText" class="text-view">Cargando...</pre>
-          </div>
-        </article>
-
-        <article class="drawer panel-enter" id="drawerCorr" style="display:none;">
-          <div class="drawer-head">
-            <span>Transcripción corregida · Revisión humana</span>
-            <button type="button" class="drawer-close" onclick="toggleDrawer('corr')">Cerrar ✕</button>
-          </div>
-          <div class="drawer-body">
-            <pre id="corrText" class="text-view">Cargando...</pre>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div id="errorNote" class="error-note"></div>
-  </section>
-
-  <!-- HISTORIA VIVA -->
-  <section id="historia-viva" class="reveal">
-    <div class="section-head">
-      <h2>2. Historia viva: Auditando un pronóstico meteorológico de 1884</h2>
-    </div>
-    <div class="card">
-      <p>En las páginas <strong>219 y 220</strong> del tomo, el profesor <strong>Benigno González</strong> (Observatorio del Colegio del Estado en Puebla) pone a prueba su método estadístico basado en seis años de mediciones diarias (1878–1883) para predecir si la humedad relativa de cada mes de <strong>1884</strong> sería mayor o menor que la de 1883. Además, descarta con rigor científico usar el barómetro para pronósticos anuales porque depende de fenómenos atmosféricos a gran distancia.</p>
-
-      <div class="kpi-row">
-        <div class="kpi"><strong data-count="18" data-suffix=" / 24">18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
-        <div class="kpi"><strong data-count="8" data-suffix=" / 12">8 / 12</strong><span>Aciertos en humedad máxima</span></div>
-        <div class="kpi"><strong data-count="10" data-suffix=" / 12">10 / 12</strong><span>Aciertos en humedad mínima</span></div>
-        <div class="kpi"><strong>2.169,7 m</strong><span>Altitud calculada del observatorio</span></div>
-      </div>
-
-      <div class="tabs">
-        <button class="active" onclick="renderAudit('max', this)">Humedad máxima (págs. 219–220)</button>
-        <button onclick="renderAudit('min', this)">Humedad mínima (pág. 220)</button>
-      </div>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Mes</th>
-              <th>Pronóstico respecto a 1883</th>
-              <th>Valor obtenido en 1884</th>
-              <th>Verificación</th>
-            </tr>
-          </thead>
-          <tbody id="auditBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTEXTO -->
-  <section id="contexto" class="reveal">
-    <div class="section-head">
-      <h2>3. Contexto histórico y procedencia</h2>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <h3>La Sociedad Científica «Antonio Alzate»</h3>
-        <p>Fundada en octubre de 1884 en Ciudad de México por un grupo de jóvenes científicos dedicados a las ciencias de observación, la Sociedad publicó este primer tomo en 1887–1888 en la Imprenta del Gobierno en el Ex-Arzobispado. Las piezas rescatadas muestran su amplitud disciplinar: la <em>Introducción</em> de Miguel Pérez, la <em>Memoria sobre el Ozono</em> de Rafael Aguilar Santillán, el cálculo diferencial de Manuel Marroquín y Rivera, y la meteorología de Puebla de Benigno González.</p>
-        <p>Como dato de ciencia abierta latinoamericana, en la página 65 del mismo tomo consta que la Sociedad mantenía canje directo de publicaciones con revistas científicas de <strong>Caracas, Venezuela</strong> (<em>Gaceta Científica</em>, <em>El Ensayo Médico</em> y <em>La Unión Médica</em>).</p>
-      </div>
-      <div class="card">
-        <h3>El Observatorio del Colegio del Estado (Puebla)</h3>
-        <ul class="meta-list">
-          <li><strong>Ubicación:</strong> Callejón de Alatriste, Puebla, México (barómetro a 15,03 m sobre la banqueta).</li>
-          <li><strong>Coordenadas y altitud:</strong> Latitud 19° 2' 33" N; altitud calculada de 2.169,66 m s. n. m. mediante nivelación barométrica respecto a Ciudad de México.</li>
-          <li><strong>Rutina de medición:</strong> Tres lecturas diarias fijas (7:00 a. m., 2:00 p. m. y 9:00 p. m.) entre 1878 y 1884 con termómetro, barómetro y psicrómetro.</li>
-          <li><strong>Procedencia del escaneo:</strong> Ejemplar donado en 1890 a la <em>Library of the Museum of Comparative Zoölogy</em> (Harvard College), digitalizado en dominio público en Wikimedia Commons / Internet Archive.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- METADATOS -->
-  <section id="metadatos" class="reveal">
-    <div class="section-head">
-      <h2>4. Metadatos y flujo reproducible</h2>
-    </div>
-    <div class="card">
-      <ul id="metaSummary" class="meta-list"></ul>
-    </div>
-  </section>
-
 </main>
 
-<footer>
-  Publicado con licencia abierta <strong>CC0 1.0 Universal</strong> (original en <strong>Dominio público</strong>) · Repositorio reproducible en GitHub Pages.
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Archivo Abierto · Reto CoAfina · Licencia CC0 1.0 Universal (original en dominio público).</span>
+    <span class="font-mono"><a href="datos/metadatos.json" target="_blank">datos/metadatos.json</a></span>
+  </div>
 </footer>
 
 <script>
   let metaData = null;
-  const cacheText = {};
-  const openDrawers = { ocr: false, corr: false };
+  let currentIndex = 0;
+  const textCache = {};
+  const drawersState = { ocr: false, corr: false };
 
-  const auditData = {
+  const auditRows = {
     max: [
       ["Enero", "menos que 89", 86, "Acierto"],
       ["Febrero", "menos que 93", 80, "Acierto"],
@@ -894,6 +918,23 @@
     ]
   };
 
+  function renderAudit(kind, btn) {
+    if (btn) {
+      document.querySelectorAll('.audit-tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const tbody = document.getElementById('auditTbody');
+    tbody.innerHTML = auditRows[kind].map(([mes, pron, val, res]) => {
+      const cls = res === 'Acierto' ? 'res-ok' : res === 'Empate' ? 'res-emp' : 'res-err';
+      return `<tr>
+        <td>${mes}</td>
+        <td>${pron}</td>
+        <td>se obtuvo ${val}</td>
+        <td><span class="tag-res ${cls}">${res}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
   function toggleZoom() {
     const img = document.getElementById('pageImg');
     const btn = document.getElementById('zoomBtn');
@@ -901,221 +942,218 @@
     btn.textContent = img.classList.contains('zoomed') ? 'Ajustar tamaño' : 'Ampliar / Ajustar';
   }
 
-  function syncDrawersLayout() {
-    const container = document.getElementById('drawersContainer');
-    const drawerOcr = document.getElementById('drawerOcr');
-    const drawerCorr = document.getElementById('drawerCorr');
-    const btnOcr = document.getElementById('btnOcr');
-    const btnCorr = document.getElementById('btnCorr');
+  function syncDrawers() {
+    const grid = document.getElementById('drawersGrid');
+    const dOcr = document.getElementById('drawerOcr');
+    const dCorr = document.getElementById('drawerCorr');
+    const bOcr = document.getElementById('btnOcr');
+    const bCorr = document.getElementById('btnCorr');
 
-    drawerOcr.style.display = openDrawers.ocr ? 'block' : 'none';
-    drawerCorr.style.display = openDrawers.corr ? 'block' : 'none';
+    dOcr.style.display = drawersState.ocr ? 'block' : 'none';
+    dCorr.style.display = drawersState.corr ? 'block' : 'none';
 
-    btnOcr.classList.toggle('is-open', openDrawers.ocr);
-    btnCorr.classList.toggle('is-open', openDrawers.corr);
-    btnOcr.setAttribute('aria-expanded', String(openDrawers.ocr));
-    btnCorr.setAttribute('aria-expanded', String(openDrawers.corr));
+    bOcr.classList.toggle('active', drawersState.ocr);
+    bCorr.classList.toggle('active', drawersState.corr);
+    bOcr.setAttribute('aria-expanded', String(drawersState.ocr));
+    bCorr.setAttribute('aria-expanded', String(drawersState.corr));
 
-    container.classList.toggle('both-open', openDrawers.ocr && openDrawers.corr);
+    grid.classList.toggle('two-cols', drawersState.ocr && drawersState.corr);
 
-    if (openDrawers.ocr) {
-      drawerOcr.classList.remove('panel-enter');
-      void drawerOcr.offsetWidth;
-      drawerOcr.classList.add('panel-enter');
+    if (drawersState.ocr) {
+      dOcr.classList.remove('panel-enter');
+      void dOcr.offsetWidth;
+      dOcr.classList.add('panel-enter');
     }
-    if (openDrawers.corr) {
-      drawerCorr.classList.remove('panel-enter');
-      void drawerCorr.offsetWidth;
-      drawerCorr.classList.add('panel-enter');
+    if (drawersState.corr) {
+      dCorr.classList.remove('panel-enter');
+      void dCorr.offsetWidth;
+      dCorr.classList.add('panel-enter');
     }
   }
 
   function toggleDrawer(which) {
-    openDrawers[which] = !openDrawers[which];
-    syncDrawersLayout();
-  }
-
-  function renderAudit(type, btn) {
-    if (btn) {
-      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    const tbody = document.getElementById('auditBody');
-    tbody.innerHTML = auditData[type].map(([mes, pron, real, est], idx) => {
-      const cls = est === 'Acierto' ? 'res-ok' : est === 'Empate' ? 'res-emp' : 'res-err';
-      return `<tr style="animation: fadeUp 0.28s ${idx * 0.025}s var(--ease-out) both;">
-        <td>${mes}</td>
-        <td>${pron}</td>
-        <td>se obtuvo ${real}</td>
-        <td><span class="pill-status ${cls}">${est}</span></td>
-      </tr>`;
-    }).join('');
-  }
-
-  function animateCounters() {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-count]').forEach(el => {
-      const target = Number(el.dataset.count);
-      const suffix = el.dataset.suffix || '';
-      if (prefersReduced) {
-        el.textContent = `${target}${suffix}`;
-        return;
-      }
-      const duration = 750;
-      const start = performance.now();
-      function step(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = `${Math.round(eased * target)}${suffix}`;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-
-  function setupScrollReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('is-visible'));
-      return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          if (entry.target.id === 'historia-viva' && !entry.target.dataset.counted) {
-            entry.target.dataset.counted = 'true';
-            animateCounters();
-          }
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    els.forEach(el => observer.observe(el));
+    drawersState[which] = !drawersState[which];
+    syncDrawers();
   }
 
   function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  function highlightText(text, query) {
+  function highlightQuery(text, q) {
     const safe = escapeHtml(text);
-    if (!query) return safe;
-    const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(`(${escapedQuery})`, 'gi');
-    return safe.replace(regex, '<mark>$1</mark>');
+    if (!q) return safe;
+    const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return safe.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
   }
 
-  async function fetchText(path) {
-    if (!path) return "(Sin archivo corregido todavía)";
-    if (cacheText[path]) return cacheText[path];
+  async function readFileText(relPath) {
+    if (!relPath) return "(Sin transcripción corregida todavía)";
+    if (textCache[relPath]) return textCache[relPath];
     try {
-      const res = await fetch(`datos/${encodeURI(path)}`);
-      if (!res.ok) throw new Error();
-      const txt = await res.text();
-      cacheText[path] = txt;
+      const resp = await fetch(`datos/${encodeURI(relPath)}`);
+      if (!resp.ok) throw new Error();
+      const txt = await resp.text();
+      textCache[relPath] = txt;
       return txt;
     } catch {
-      return `No se pudo cargar datos/${path}`;
+      return `No se pudo leer datos/${relPath}`;
     }
   }
 
-  async function loadPage(index) {
-    const p = metaData.paginas[index];
+  function setActivePill(idx) {
+    document.querySelectorAll('.page-pill').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+
+  async function selectPage(idx) {
+    currentIndex = idx;
+    setActivePill(idx);
+
+    const p = metaData.paginas[idx];
     const query = document.getElementById('searchInput').value.trim();
 
-    document.getElementById('pageImg').classList.remove('zoomed');
+    const img = document.getElementById('pageImg');
+    img.classList.remove('zoomed');
     document.getElementById('zoomBtn').textContent = 'Ampliar / Ajustar';
 
-    document.getElementById('pageMeta').innerHTML = `
-      <div><strong>${p.seccion_articulo}</strong> — ${p.autor}</div>
-      <em>Págs. impresas: ${p.paginas_impresas}</em>
+    const imgSrc = `datos/${encodeURI(p.archivo_imagen)}`;
+    img.src = imgSrc;
+    document.getElementById('imgExternal').href = imgSrc;
+
+    document.getElementById('pageInfoStrip').innerHTML = `
+      <div><strong>${p.seccion_articulo}</strong> · ${p.autor}</div>
+      <span class="font-mono" style="font-size:0.82rem;color:var(--muted-foreground);">ID: ${p.id} · Pág. ${p.paginas_impresas}</span>
     `;
 
-    const imgPath = `datos/${encodeURI(p.archivo_imagen)}`;
-    document.getElementById('pageImg').src = imgPath;
-    document.getElementById('imgLink').href = imgPath;
-
-    const badge = document.getElementById('corrBadge');
+    const badge = document.getElementById('reviewBadge');
     badge.textContent = p.estado_revision;
-    badge.className = p.estado_revision.includes('Revisada') ? 'badge' : 'badge warn';
+    badge.className = p.estado_revision.toLowerCase().includes('revisada') ? 'status-pill' : 'status-pill warn';
 
-    document.getElementById('errorNote').innerHTML = `<strong>Observaciones del OCR:</strong> ${p.errores_ocr_observados}`;
+    document.getElementById('notesBox').innerHTML = `<strong>Observaciones OCR:</strong> ${p.errores_ocr_observados}`;
 
-    const [ocr, corr] = await Promise.all([
-      fetchText(p.archivo_ocr),
-      fetchText(p.archivo_corregido)
+    const [ocrTxt, corrTxt] = await Promise.all([
+      readFileText(p.archivo_ocr),
+      readFileText(p.archivo_corregido)
     ]);
 
-    document.getElementById('ocrMetaLabel').textContent = `(${ocr.length} car.)`;
-    document.getElementById('corrMetaLabel').textContent = p.archivo_corregido ? `(${corr.length} car.)` : '(pendiente)';
-    document.getElementById('ocrText').innerHTML = highlightText(ocr, query);
-    document.getElementById('corrText').innerHTML = highlightText(corr, query);
+    document.getElementById('ocrCount').textContent = `· ${ocrTxt.length} car.`;
+    document.getElementById('corrCount').textContent = p.archivo_corregido ? `· ${corrTxt.length} car.` : '· pendiente';
+    document.getElementById('ocrPre').innerHTML = highlightQuery(ocrTxt, query);
+    document.getElementById('corrPre').innerHTML = highlightQuery(corrTxt, query);
   }
 
-  async function runGlobalSearch() {
-    const query = document.getElementById('searchInput').value.trim();
+  async function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim();
     const status = document.getElementById('searchStatus');
-    const select = document.getElementById('pageSelect');
-    await loadPage(select.value);
+    await selectPage(currentIndex);
 
-    if (!query) {
-      status.textContent = "";
+    if (!q) {
+      status.textContent = '';
       return;
     }
-    const matches = [];
+
+    const found = [];
     for (let i = 0; i < metaData.paginas.length; i++) {
       const p = metaData.paginas[i];
-      const txt = await fetchText(p.archivo_corregido || p.archivo_ocr);
-      if (txt.toLowerCase().includes(query.toLowerCase())) {
-        matches.push(`${p.id} (pág. ${p.paginas_impresas})`);
+      const txt = await readFileText(p.archivo_corregido || p.archivo_ocr);
+      if (txt.toLowerCase().includes(q.toLowerCase())) {
+        found.push(`${p.id} (pág. ${p.paginas_impresas})`);
       }
     }
-    status.textContent = matches.length
-      ? `Coincidencias encontradas en: ${matches.join(', ')}. Abre el texto crudo o corregido para ver los resaltados.`
-      : `Sin coincidencias para «${query}» en las transcripciones.`;
 
-    if (matches.length && !openDrawers.ocr && !openDrawers.corr) {
-      openDrawers.corr = true;
-      syncDrawersLayout();
+    status.textContent = found.length
+      ? `Coincidencias en: ${found.join(', ')}.`
+      : `Sin coincidencias para «${q}».`;
+
+    if (found.length && !drawersState.ocr && !drawersState.corr) {
+      drawersState.corr = true;
+      syncDrawers();
     }
   }
 
-  async function init() {
-    setupScrollReveal();
+  function animateNumbers() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (reduced) {
+        el.textContent = `${target}${suffix}`;
+        return;
+      }
+      const start = performance.now();
+      const duration = 700;
+      function frame(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const val = Math.round((1 - Math.pow(1 - t, 3)) * target);
+        el.textContent = `${val}${suffix}`;
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function initObserver() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(i => i.classList.add('is-visible'));
+      animateNumbers();
+      return;
+    }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-visible');
+          if (en.target.id === 'historia-viva' && !en.target.dataset.done) {
+            en.target.dataset.done = 'true';
+            animateNumbers();
+          }
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(i => obs.observe(i));
+  }
+
+  async function boot() {
+    initObserver();
     renderAudit('max');
-    syncDrawersLayout();
+    syncDrawers();
+
     try {
       const res = await fetch('datos/metadatos.json');
       metaData = await res.json();
 
-      const select = document.getElementById('pageSelect');
+      const pillsContainer = document.getElementById('pagePills');
       metaData.paginas.forEach((p, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `${idx + 1}. ${p.id} — ${p.seccion_articulo} (pág. ${p.paginas_impresas})`;
-        select.appendChild(opt);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'page-pill';
+        const check = p.estado_revision.toLowerCase().includes('revisada') ? ' ✓' : '';
+        btn.textContent = `${idx + 1}. ${p.id}${check}`;
+        btn.title = `${p.seccion_articulo} (Pág. ${p.paginas_impresas})`;
+        btn.addEventListener('click', () => selectPage(idx));
+        pillsContainer.appendChild(btn);
       });
 
-      document.getElementById('metaSummary').innerHTML = `
-        <li><strong>Documento:</strong> ${metaData.titulo_documento}</li>
+      document.getElementById('metaList').innerHTML = `
+        <li><strong>Título:</strong> ${metaData.titulo_documento}</li>
         <li><strong>Imprenta:</strong> ${metaData.imprenta}</li>
-        <li><strong>Fuente original:</strong> <a href="${metaData.url_fuente}" target="_blank">${metaData.fuente_archivo} ↗</a></li>
+        <li><strong>Fuente:</strong> <a href="${metaData.url_fuente}" target="_blank">${metaData.fuente_archivo} ↗</a></li>
         <li><strong>Licencias:</strong> Original en ${metaData.licencia_original} · Repositorio bajo ${metaData.licencia_repositorio}</li>
-        <li><strong>Flujo OCR:</strong> ${metaData.flujo_ocr.motor} (${metaData.flujo_ocr.version}, idioma <code>${metaData.flujo_ocr.idioma}</code>) ejecutado vía ${metaData.flujo_ocr.automatizacion}</li>
+        <li><strong>Motor OCR:</strong> ${metaData.flujo_ocr.motor} (${metaData.flujo_ocr.version}, idioma <code>${metaData.flujo_ocr.idioma}</code>) · ${metaData.flujo_ocr.automatizacion}</li>
         <li><strong>Uso propuesto:</strong> ${metaData.uso_propuesto}</li>
       `;
 
-      select.addEventListener('change', () => loadPage(select.value));
-      document.getElementById('searchInput').addEventListener('input', runGlobalSearch);
-      await loadPage(0);
-    } catch (e) {
-      document.getElementById('ocrText').textContent = 'Error cargando datos/metadatos.json. Verifica que el archivo exista y sea un JSON válido.';
+      document.getElementById('searchInput').addEventListener('input', handleSearch);
+      await selectPage(0);
+    } catch {
+      document.getElementById('pageInfoStrip').innerHTML = 'No se pudo cargar <code>datos/metadatos.json</code>.';
     }
   }
 
-  init();
+  boot();
 </script>
 </body>
 </html>
