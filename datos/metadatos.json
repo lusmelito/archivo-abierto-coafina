@@ -40,7 +40,7 @@
       "errores_ocr_observados": "Ruptura del orden de lectura en tablas sin bordes, separación de meses y cifras, símbolos basura por comillas de repetición (,,) y errores numéricos (1883 -> 1888, 27 -> 21, 95 -> %)."
     },
     {
-      "id": "pagina_3",
+      "id": "Introduccion",
       "seccion_articulo": "Introducción",
       "autor": "Miguel Pérez (Miembro Honorario)",
       "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
