@@ -67,7 +67,7 @@
     }
 
     @keyframes panelReveal {
-      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      from { opacity: 0; transform: translateY(8px) scale(0.992); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -83,7 +83,7 @@
     }
 
     .panel-enter {
-      animation: panelReveal 0.3s var(--ease-out) both;
+      animation: panelReveal 0.28s var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -108,7 +108,7 @@
     }
 
     .wrap {
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
@@ -158,7 +158,7 @@
 
     /* Hero */
     .hero {
-      padding: 3.4rem 0 2.1rem;
+      padding: 3.2rem 0 2rem;
       animation: fadeUp 0.65s var(--ease-out) both;
     }
 
@@ -305,7 +305,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 0.85rem 1.15rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -319,8 +319,8 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.95rem 1.25rem;
-      margin-bottom: 1rem;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -377,21 +377,28 @@
 
     .status-pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
 
-    /* Escenario: solo imagen a todo lo ancho cuando no hay textos abiertos;
-       imagen a la izquierda y pestañas de texto al lado cuando se abren */
-    .expo-workspace {
+    /* Escenario:
+       - Sin textos abiertos: imagen a todo lo ancho
+       - Con 1 texto abierto: imagen a la izquierda y ese texto al lado (2 columnas)
+       - Con ambos textos abiertos: imagen a la izquierda y los 2 textos al lado (3 columnas) */
+    .expo-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 1.15rem;
       align-items: start;
     }
 
-    .expo-workspace.has-side-texts {
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    .expo-row.open-1 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
 
-    @media (max-width: 900px) {
-      .expo-workspace.has-side-texts {
+    .expo-row.open-2 {
+      grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 980px) {
+      .expo-row.open-1,
+      .expo-row.open-2 {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -400,7 +407,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) + 4px);
-      padding: 1.25rem;
+      padding: 1.2rem;
       box-shadow: 0 8px 26px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
@@ -448,7 +455,7 @@
       background: var(--muted);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem;
+      padding: 0.9rem;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -472,31 +479,10 @@
       cursor: zoom-out;
     }
 
-    /* Columna lateral de pestañas de texto (al lado de la imagen) */
-    .side-texts {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .side-texts:empty {
-      display: none;
-    }
-
-    .side-texts.two-side-by-side {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @media (max-width: 1120px) {
-      .side-texts.two-side-by-side {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .drawer-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 2px);
+      border-radius: calc(var(--radius) + 4px);
       overflow: hidden;
       box-shadow: 0 8px 24px color-mix(in oklab, var(--foreground) 6%, transparent);
     }
@@ -504,7 +490,7 @@
     .drawer-head {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
-      padding: 0.7rem 0.95rem;
+      padding: 0.75rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -528,7 +514,7 @@
 
     .drawer-body {
       padding: 1rem;
-      max-height: 680px;
+      max-height: 760px;
       overflow-y: auto;
     }
 
@@ -556,7 +542,7 @@
     }
 
     .notes-box {
-      margin-top: 1rem;
+      margin-top: 1.1rem;
       background: var(--paper);
       border-left: 4px solid var(--primary);
       border-radius: var(--radius);
@@ -862,8 +848,8 @@
         <span id="reviewBadge" class="status-pill"></span>
       </div>
 
-      <!-- IMAGEN ORIGINAL + TEXTOS AL LADO -->
-      <div id="expoWorkspace" class="expo-workspace">
+      <!-- FILA PRINCIPAL: IMAGEN A LA IZQUIERDA + PESTAÑAS DE TEXTO A LA DERECHA -->
+      <div id="expoRow" class="expo-row">
         <div class="image-stage">
           <div class="image-stage-top">
             <span class="image-stage-title">Imagen original</span>
@@ -877,27 +863,25 @@
           </div>
         </div>
 
-        <div id="sideTexts" class="side-texts">
-          <article class="drawer-card panel-enter" id="drawerOcr" style="display:none;">
-            <div class="drawer-head">
-              <span>OCR crudo · Tesseract 5.5.0</span>
-              <button type="button" class="drawer-close" onclick="toggleDrawer('ocr')">Ocultar</button>
-            </div>
-            <div class="drawer-body">
-              <pre id="ocrPre" class="doc-pre mono-ocr">Cargando...</pre>
-            </div>
-          </article>
+        <article class="drawer-card panel-enter" id="drawerOcr" style="display:none;">
+          <div class="drawer-head">
+            <span>OCR crudo · Tesseract 5.5.0</span>
+            <button type="button" class="drawer-close" onclick="toggleDrawer('ocr')">Ocultar</button>
+          </div>
+          <div class="drawer-body">
+            <pre id="ocrPre" class="doc-pre mono-ocr">Cargando...</pre>
+          </div>
+        </article>
 
-          <article class="drawer-card panel-enter" id="drawerCorr" style="display:none;">
-            <div class="drawer-head">
-              <span>Texto corregido · Revisión humana</span>
-              <button type="button" class="drawer-close" onclick="toggleDrawer('corr')">Ocultar</button>
-            </div>
-            <div class="drawer-body">
-              <pre id="corrPre" class="doc-pre">Cargando...</pre>
-            </div>
-          </article>
-        </div>
+        <article class="drawer-card panel-enter" id="drawerCorr" style="display:none;">
+          <div class="drawer-head">
+            <span>Texto corregido · Revisión humana</span>
+            <button type="button" class="drawer-close" onclick="toggleDrawer('corr')">Ocultar</button>
+          </div>
+          <div class="drawer-body">
+            <pre id="corrPre" class="doc-pre">Cargando...</pre>
+          </div>
+        </article>
       </div>
 
       <div id="notesBox" class="notes-box"></div>
@@ -1125,8 +1109,7 @@
   }
 
   function syncDrawers() {
-    const workspace = document.getElementById('expoWorkspace');
-    const side = document.getElementById('sideTexts');
+    const row = document.getElementById('expoRow');
     const dOcr = document.getElementById('drawerOcr');
     const dCorr = document.getElementById('drawerCorr');
     const bOcr = document.getElementById('btnOcr');
@@ -1140,9 +1123,10 @@
     bOcr.setAttribute('aria-expanded', String(drawersState.ocr));
     bCorr.setAttribute('aria-expanded', String(drawersState.corr));
 
-    const anyOpen = drawersState.ocr || drawersState.corr;
-    workspace.classList.toggle('has-side-texts', anyOpen);
-    side.classList.toggle('two-side-by-side', drawersState.ocr && drawersState.corr);
+    const openCount = (drawersState.ocr ? 1 : 0) + (drawersState.corr ? 1 : 0);
+    row.classList.remove('open-1', 'open-2');
+    if (openCount === 1) row.classList.add('open-1');
+    if (openCount === 2) row.classList.add('open-2');
 
     if (drawersState.ocr) {
       dOcr.classList.remove('panel-enter');
