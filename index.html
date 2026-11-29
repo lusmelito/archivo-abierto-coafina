@@ -4,255 +4,593 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Archivo Abierto — Sociedad Científica «Antonio Alzate» (1887)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f6;
+      --bg: #f6f4ee;
+      --bg-elevated: #fffdf9;
       --card: #ffffff;
-      --ink: #1a1a1a;
-      --muted: #555555;
-      --border: #dcd9d0;
-      --accent: #1f4e5f;
-      --accent-soft: #eef5f7;
+      --ink: #17181a;
+      --muted: #585c63;
+      --border: #dfd9cb;
+      --border-strong: #c8c0ae;
+      --accent: #194a5a;
+      --accent-hover: #123744;
+      --accent-soft: #e9f2f5;
+      --gold: #8c6223;
+      --gold-soft: #fbf3e4;
       --ok: #1b6b3a;
+      --ok-soft: #e6f4ec;
       --warn: #9a5b00;
+      --warn-soft: #fff3df;
       --err: #a12626;
-      --highlight: #fff08a;
+      --err-soft: #fdeaea;
+      --highlight: #ffe875;
+      --shadow-sm: 0 2px 8px rgba(23, 24, 26, 0.04);
+      --shadow-md: 0 10px 28px rgba(23, 24, 26, 0.07);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(25, 74, 90, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(140, 98, 35, 0.05), transparent 38%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
+
     h1, h2, h3 {
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
       font-weight: 700;
+      letter-spacing: -0.015em;
       margin-top: 0;
+      color: var(--ink);
     }
+
+    /* Animaciones clave */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes paneEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pane-animate {
+      animation: paneEnter 0.35s var(--ease-out);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .reveal.is-visible, .pane-animate, header .tag::before {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Encabezado editorial */
     header {
-      background: #161616;
-      color: #f7f5f0;
-      padding: 2.5rem 1.25rem 2rem;
-      border-bottom: 4px solid var(--accent);
+      position: relative;
+      background: linear-gradient(135deg, #121518 0%, #19242b 58%, #1f3942 100%);
+      color: #f8f6f0;
+      padding: 3rem 1.25rem 2.5rem;
+      border-bottom: 3px solid var(--gold);
+      overflow: hidden;
     }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
     .wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
+
     header .tag {
-      display: inline-block;
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
-      margin-bottom: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f3efe4;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+      animation: fadeUp 0.55s var(--ease-out) both;
     }
+
+    header .tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7ad39c;
+      animation: pulseDot 2.4s ease-in-out infinite;
+    }
+
     header h1 {
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      margin-bottom: 0.5rem;
+      color: #ffffff;
+      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+      animation: fadeUp 0.65s 0.08s var(--ease-out) both;
     }
+
     header p {
-      color: #d6d3cb;
+      color: #d6d9dd;
       max-width: 780px;
       margin: 0;
+      font-size: 1rem;
+      animation: fadeUp 0.65s 0.16s var(--ease-out) both;
     }
+
+    /* Barra de navegación */
     nav {
-      background: var(--card);
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
     }
+
     nav .wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 0.75rem 1.25rem;
+      padding: 0.72rem 1.25rem;
       align-items: center;
       justify-content: space-between;
     }
+
+    .nav-links {
+      display: flex;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
     nav a {
+      position: relative;
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      padding: 0.2rem 0;
+      transition: color 0.2s ease;
     }
-    nav a:hover { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    main { padding: 2rem 1.25rem 4rem; }
-    section { margin-bottom: 3rem; }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .json-pill {
+      background: var(--accent-soft);
+      color: var(--accent) !important;
+      padding: 0.32rem 0.7rem !important;
+      border-radius: 999px;
+      font-size: 0.82rem !important;
+      border: 1px solid rgba(25, 74, 90, 0.16);
+    }
+
+    .json-pill::after { display: none; }
+    .json-pill:hover { background: #dcebf0; }
+
+    main {
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.25rem;
+    }
+
+    .section-head {
+      margin-bottom: 1rem;
+    }
+
+    .section-head p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.5rem;
+      border-radius: 10px;
+      padding: 1.55rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s ease;
     }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
     }
+
     .meta-list {
       list-style: none;
       padding: 0;
       margin: 0;
       font-size: 0.93rem;
     }
+
     .meta-list li {
-      padding: 0.45rem 0;
-      border-bottom: 1px solid #efede7;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #efece4;
     }
-    .meta-list li:last-child { border-bottom: none; }
+
+    .meta-list li:last-child {
+      border-bottom: none;
+    }
+
     .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
       border-radius: 999px;
-      background: #e6f4ec;
+      background: var(--ok-soft);
       color: var(--ok);
+      text-transform: none;
+      letter-spacing: 0;
     }
-    .badge.warn { background: #fff3df; color: var(--warn); }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
 
     /* Buscador y selector */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       align-items: center;
-    }
-    .toolbar input[type="search"], .toolbar select {
-      padding: 0.6rem 0.8rem;
+      background: var(--bg-elevated);
+      padding: 0.85rem;
       border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 0.95rem;
-      background: #fff;
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
     }
-    .toolbar input[type="search"] { flex: 1; min-width: 220px; }
+
+    .toolbar select,
+    .toolbar input[type="search"] {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .toolbar select:focus,
+    .toolbar input[type="search"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(25, 74, 90, 0.14);
+    }
+
+    .toolbar input[type="search"] {
+      flex: 1;
+      min-width: 230px;
+    }
+
     .search-status {
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 1rem;
+      min-height: 1.3em;
+    }
+
+    .page-meta-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      margin-bottom: 1.1rem;
+      font-size: 0.94rem;
     }
 
     /* Comparador 3 columnas */
     .comparator {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .comparator { grid-template-columns: 1fr; }
+
+    @media (max-width: 960px) {
+      .comparator {
+        grid-template-columns: 1fr;
+      }
     }
+
     .pane {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 10px;
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
+
+    .pane:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
     .pane-head {
-      background: #f2f0ea;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.85rem;
+      background: #f3f0e8;
+      padding: 0.7rem 0.95rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
+
+    .pane-head a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .pane-head a:hover {
+      text-decoration: underline;
+    }
+
     .pane-body {
       padding: 1rem;
-      max-height: 620px;
+      max-height: 600px;
       overflow-y: auto;
     }
+
     .pane-body img {
       width: 100%;
       height: auto;
       display: block;
-      border: 1px solid #e5e2d9;
+      border-radius: 5px;
+      border: 1px solid #e6e1d6;
+      transition: transform 0.35s var(--ease-out);
     }
+
+    .pane-body img:hover {
+      transform: scale(1.015);
+    }
+
     pre.text-view {
       margin: 0;
       white-space: pre-wrap;
       word-wrap: break-word;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.55;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #22252a;
     }
+
     mark {
       background: var(--highlight);
-      padding: 0 2px;
-      border-radius: 2px;
+      color: #111;
+      padding: 1px 3px;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(140, 98, 35, 0.22);
     }
+
     .error-note {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
+      margin-top: 1.1rem;
+      padding: 0.9rem 1.1rem;
       background: var(--accent-soft);
+      border: 1px solid rgba(25, 74, 90, 0.16);
       border-left: 4px solid var(--accent);
-      font-size: 0.9rem;
+      border-radius: 7px;
+      font-size: 0.91rem;
     }
 
     /* Historia viva: Auditoría 1884 */
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 1rem;
-      margin: 1rem 0 1.5rem;
+      margin: 1.15rem 0 1.5rem;
     }
+
     .kpi {
-      background: #f7f6f2;
+      background: linear-gradient(180deg, #fbfaf6 0%, #f3efe4 100%);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem;
+      border-radius: 8px;
+      padding: 1.05rem;
       text-align: center;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
     }
+
+    .kpi:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
     .kpi strong {
       display: block;
       font-size: 1.75rem;
-      font-family: Georgia, serif;
+      font-family: "Newsreader", Georgia, serif;
       color: var(--accent);
+      line-height: 1.2;
     }
-    .kpi span { font-size: 0.85rem; color: var(--muted); }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+
+    .kpi span {
+      font-size: 0.84rem;
+      color: var(--muted);
     }
-    th, td {
-      padding: 0.55rem 0.65rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
-    th { background: #f2f0ea; font-weight: 700; }
-    .res-ok { color: var(--ok); font-weight: 700; }
-    .res-emp { color: var(--warn); font-weight: 700; }
-    .res-err { color: var(--err); font-weight: 700; }
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+
     .tabs button {
-      padding: 0.45rem 0.9rem;
-      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--border-strong);
       background: #fff;
-      border-radius: 4px;
+      color: var(--ink);
+      border-radius: 6px;
       cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
       font-weight: 600;
+      transition: all 0.2s var(--ease-out);
     }
+
+    .tabs button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .tabs button.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(25, 74, 90, 0.22);
     }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f3f0e8;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    tbody tr {
+      transition: background-color 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: #faf8f2;
+    }
+
+    .pill-status {
+      display: inline-block;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .res-ok { background: var(--ok-soft); color: var(--ok); }
+    .res-emp { background: var(--warn-soft); color: var(--warn); }
+    .res-err { background: var(--err-soft); color: var(--err); }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.5rem 1.25rem;
+      background: var(--bg-elevated);
+      padding: 1.65rem 1.25rem;
       font-size: 0.88rem;
       color: var(--muted);
       text-align: center;
@@ -277,24 +615,26 @@
       <a href="#contexto">Contexto y Procedencia</a>
       <a href="#metadatos">Metadatos y Reproducibilidad</a>
     </div>
-    <a href="datos/metadatos.json" target="_blank">Ver metadatos.json ↗</a>
+    <a class="json-pill" href="datos/metadatos.json" target="_blank">Ver metadatos.json ↗</a>
   </div>
 </nav>
 
 <main class="wrap">
 
   <!-- VISOR Y COMPARADOR -->
-  <section id="visor">
-    <h2>1. Visor de páginas, buscador y comparador OCR</h2>
-    <p>Selecciona cualquiera de las 7 piezas procesadas para contrastar la imagen escaneada original, la salida cruda generada automáticamente por <strong>Tesseract 5.5.0</strong> y la transcripción corregida por humanos.</p>
+  <section id="visor" class="reveal">
+    <div class="section-head">
+      <h2>1. Visor de páginas, buscador y comparador OCR</h2>
+      <p>Selecciona cualquiera de las 7 piezas procesadas para contrastar la imagen escaneada original, la salida cruda generada automáticamente por <strong>Tesseract 5.5.0</strong> y la transcripción corregida por humanos.</p>
+    </div>
 
     <div class="toolbar">
       <select id="pageSelect" aria-label="Seleccionar página"></select>
       <input type="search" id="searchInput" placeholder="Buscar palabra en el texto (ej. barómetro, ozono, Bernouilli, Puebla, 1884)..." />
     </div>
-    <div id="searchStatus" class="search-status"></div>
+    <div id="searchStatus" class="search-status" aria-live="polite"></div>
 
-    <div id="pageMeta" style="margin-bottom: 1rem;"></div>
+    <div id="pageMeta" class="page-meta-banner"></div>
 
     <div class="comparator">
       <div class="pane">
@@ -315,15 +655,17 @@
   </section>
 
   <!-- HISTORIA VIVA -->
-  <section id="historia-viva">
-    <h2>2. Historia viva: Auditando un pronóstico meteorológico de 1884</h2>
+  <section id="historia-viva" class="reveal">
+    <div class="section-head">
+      <h2>2. Historia viva: Auditando un pronóstico meteorológico de 1884</h2>
+    </div>
     <div class="card">
       <p>En las páginas <strong>219 y 220</strong> del tomo, el profesor <strong>Benigno González</strong> (Observatorio del Colegio del Estado en Puebla) pone a prueba su método estadístico basado en seis años de mediciones diarias (1878–1883) para predecir si la humedad relativa de cada mes de <strong>1884</strong> sería mayor o menor que la de 1883. Además, descarta con rigor científico usar el barómetro para pronósticos anuales porque depende de fenómenos atmosféricos a gran distancia.</p>
 
       <div class="kpi-row">
-        <div class="kpi"><strong>18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
-        <div class="kpi"><strong>8 / 12</strong><span>Aciertos en humedad máxima</span></div>
-        <div class="kpi"><strong>10 / 12</strong><span>Aciertos en humedad mínima</span></div>
+        <div class="kpi"><strong data-count="18" data-suffix=" / 24">18 / 24</strong><span>Aciertos estrictos (75,0 %)</span></div>
+        <div class="kpi"><strong data-count="8" data-suffix=" / 12">8 / 12</strong><span>Aciertos en humedad máxima</span></div>
+        <div class="kpi"><strong data-count="10" data-suffix=" / 12">10 / 12</strong><span>Aciertos en humedad mínima</span></div>
         <div class="kpi"><strong>2.169,7 m</strong><span>Altitud calculada del observatorio</span></div>
       </div>
 
@@ -349,8 +691,10 @@
   </section>
 
   <!-- CONTEXTO -->
-  <section id="contexto">
-    <h2>3. Contexto histórico y procedencia</h2>
+  <section id="contexto" class="reveal">
+    <div class="section-head">
+      <h2>3. Contexto histórico y procedencia</h2>
+    </div>
     <div class="grid-2">
       <div class="card">
         <h3>La Sociedad Científica «Antonio Alzate»</h3>
@@ -370,8 +714,10 @@
   </section>
 
   <!-- METADATOS -->
-  <section id="metadatos">
-    <h2>4. Metadatos y flujo reproducible</h2>
+  <section id="metadatos" class="reveal">
+    <div class="section-head">
+      <h2>4. Metadatos y flujo reproducible</h2>
+    </div>
     <div class="card">
       <ul id="metaSummary" class="meta-list"></ul>
     </div>
@@ -411,7 +757,7 @@
       ["Junio", "menos que 33", 20, "Acierto"],
       ["Julio", "menos que 36", 35, "Acierto"],
       ["Agosto", "más que 41", 31, "Fallo"],
-      ["Septiembre", "menos que 51", 42, "Acierto"],
+      ["Septiembre", "más que 51", 42, "Acierto"],
       ["Octubre", "más que 28", 31, "Acierto"],
       ["Noviembre", "más que 27", 31, "Acierto"],
       ["Diciembre", "menos que 23", 27, "Fallo"]
@@ -424,10 +770,67 @@
       btn.classList.add('active');
     }
     const tbody = document.getElementById('auditBody');
-    tbody.innerHTML = auditData[type].map(([mes, pron, real, est]) => {
+    tbody.innerHTML = auditData[type].map(([mes, pron, real, est], idx) => {
       const cls = est === 'Acierto' ? 'res-ok' : est === 'Empate' ? 'res-emp' : 'res-err';
-      return `<tr><td>${mes}</td><td>${pron}</td><td>se obtuvo ${real}</td><td class="${cls}">${est}</td></tr>`;
+      return `<tr style="animation: fadeUp 0.28s ${idx * 0.025}s var(--ease-out) both;">
+        <td>${mes}</td>
+        <td>${pron}</td>
+        <td>se obtuvo ${real}</td>
+        <td><span class="pill-status ${cls}">${est}</span></td>
+      </tr>`;
     }).join('');
+  }
+
+  function animateCounters() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      if (prefersReduced) {
+        el.textContent = `${target}${suffix}`;
+        return;
+      }
+      const duration = 750;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function setupScrollReveal() {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.id === 'historia-viva' && !entry.target.dataset.counted) {
+            entry.target.dataset.counted = 'true';
+            animateCounters();
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => observer.observe(el));
+  }
+
+  function reanimatePanes() {
+    document.querySelectorAll('.pane-body').forEach(body => {
+      body.classList.remove('pane-animate');
+      void body.offsetWidth;
+      body.classList.add('pane-animate');
+    });
   }
 
   function escapeHtml(str) {
@@ -478,8 +881,10 @@
       fetchText(p.archivo_corregido)
     ]);
 
+    document.getElementById('ocrSize').textContent = `${ocr.length} car.`;
     document.getElementById('ocrText').innerHTML = highlightText(ocr, query);
     document.getElementById('corrText').innerHTML = highlightText(corr, query);
+    reanimatePanes();
   }
 
   async function runGlobalSearch() {
@@ -506,6 +911,7 @@
   }
 
   async function init() {
+    setupScrollReveal();
     renderAudit('max');
     try {
       const res = await fetch('datos/metadatos.json');
@@ -530,7 +936,7 @@
 
       select.addEventListener('change', () => loadPage(select.value));
       document.getElementById('searchInput').addEventListener('input', runGlobalSearch);
-      loadPage(0);
+      await loadPage(0);
     } catch (e) {
       document.getElementById('ocrText').textContent = 'Error cargando datos/metadatos.json. Verifica que el archivo exista y sea un JSON válido.';
     }
