@@ -40,15 +40,15 @@
       "errores_ocr_observados": "Palabras partidas por guion, sustituciones menores en prosa (Este -> Jiste) y colapso en la tabla de humedad (omisión de Abril y distorsión de 84 a 34 en Mayo)."
     },
     {
-      "id": "pagina_2",
+      "id": "página 220",
       "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
       "autor": "Profesor D. Benigno González (Observatorio del Colegio del Estado, Puebla)",
       "cuaderno": "Tomo I, Cuaderno núm. 4 (octubre de 1887) y continuación",
       "paginas_impresas": "220",
       "paginas_pdf": "250",
-      "archivo_imagen": "imagenes/pagina_2.jpg",
-      "archivo_ocr": "ocr_crudo/pagina_2.txt",
-      "archivo_corregido": "texto_corregido/pagina_2.txt",
+      "archivo_imagen": "imagenes/pagina220.jpg",
+      "archivo_ocr": "ocr_crudo/pagina220.txt",
+      "archivo_corregido": "texto_corregido/pagina220.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Ruptura del orden de lectura en tablas sin bordes, separación de meses y cifras, símbolos basura por comillas de repetición (,,) y errores numéricos (1883 -> 1888, 27 -> 21, 95 -> %)."
     },
