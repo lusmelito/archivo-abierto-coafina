@@ -46,9 +46,9 @@
       "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
       "paginas_impresas": "V (sin numerar)",
       "paginas_pdf": "11",
-      "archivo_imagen": "imagenes/pagina_3.jpg",
-      "archivo_ocr": "ocr_crudo/pagina_3.txt",
-      "archivo_corregido": "texto_corregido/pagina_3.txt",
+      "archivo_imagen": "imagenes/Introduccion.jpg",
+      "archivo_ocr": "ocr_crudo/Introduccion.txt",
+      "archivo_corregido": "texto_corregido/Introduccion.txt",
       "estado_revision": "Revisada por humanos",
       "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
     },
