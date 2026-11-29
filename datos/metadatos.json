@@ -1,1 +1,105 @@
-
+{
+  "titulo_documento": "Memorias de la Sociedad Científica «Antonio Alzate», Tomo I (1887-1888)",
+  "imprenta": "Imprenta del Gobierno en el Ex-Arzobispado, dirigida por Sabás A. y Munguía, México, 1887",
+  "fuente_archivo": "Wikimedia Commons / Internet Archive (ejemplar de la Library of the Museum of Comparative Zoölogy, Harvard College, donado por la Sociedad en 1890)",
+  "url_fuente": "https://commons.wikimedia.org/wiki/File:Memorias_de_la_Sociedad_Cientica_%22Antonio_Alzate.%22_(IA_memoriasdelasoci8788soci).pdf",
+  "licencia_original": "Dominio público",
+  "licencia_repositorio": "CC0 1.0 Universal",
+  "uso_propuesto": "Educativo y de divulgación científica: explorar cómo una sociedad de jóvenes científicos en el México de 1887 producía química, matemáticas y meteorología, verificando además un pronóstico climático de 1884.",
+  "flujo_ocr": {
+    "automatizacion": "GitHub Actions (.github/workflows/ocr.yml)",
+    "motor": "Tesseract OCR",
+    "idioma": "spa",
+    "version": "tesseract 5.5.0"
+  },
+  "paginas": [
+    {
+      "id": "pagina_1",
+      "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
+      "autor": "Profesor D. Benigno González (Observatorio del Colegio del Estado, Puebla)",
+      "cuaderno": "Tomo I, Cuaderno núm. 4 (octubre de 1887) y continuación",
+      "paginas_impresas": "219",
+      "paginas_pdf": "249",
+      "archivo_imagen": "imagenes/pagina_1.jpg",
+      "archivo_ocr": "ocr_crudo/pagina_1.txt",
+      "archivo_corregido": "texto_corregido/pagina_1.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Palabras partidas por guion, sustituciones menores en prosa (Este -> Jiste) y colapso en la tabla de humedad (omisión de Abril y distorsión de 84 a 34 en Mayo)."
+    },
+    {
+      "id": "pagina_2",
+      "seccion_articulo": "Apuntes sobre el clima de Puebla, deducidos de seis años de observación en el Colegio del Estado",
+      "autor": "Profesor D. Benigno González (Observatorio del Colegio del Estado, Puebla)",
+      "cuaderno": "Tomo I, Cuaderno núm. 4 (octubre de 1887) y continuación",
+      "paginas_impresas": "220",
+      "paginas_pdf": "250",
+      "archivo_imagen": "imagenes/pagina_2.jpg",
+      "archivo_ocr": "ocr_crudo/pagina_2.txt",
+      "archivo_corregido": "texto_corregido/pagina_2.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Ruptura del orden de lectura en tablas sin bordes, separación de meses y cifras, símbolos basura por comillas de repetición (,,) y errores numéricos (1883 -> 1888, 27 -> 21, 95 -> %)."
+    },
+    {
+      "id": "pagina_3",
+      "seccion_articulo": "Introducción",
+      "autor": "Miguel Pérez (Miembro Honorario)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "V (sin numerar)",
+      "paginas_pdf": "11",
+      "archivo_imagen": "imagenes/pagina_3.jpg",
+      "archivo_ocr": "ocr_crudo/pagina_3.txt",
+      "archivo_corregido": "texto_corregido/pagina_3.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Fallo en letra capitular ornamentada (La -> (PA), comillas duplicadas, salto de párrafo falso y sustituciones puntuales (á -> 4, Cultivar -> Oultivar, porque -> purque)."
+    },
+    {
+      "id": "pagina_4,5,6-01",
+      "seccion_articulo": "Estudio acerca de la variabilidad de las funciones (conclusión)",
+      "autor": "Manuel Marroquín y Rivera (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 2 (agosto de 1887)",
+      "paginas_impresas": "43-45",
+      "paginas_pdf": "59-61",
+      "archivo_imagen": "imagenes/pagina_4,5,6-01.jpg",
+      "archivo_ocr": "ocr_crudo/pagina_4,5,6-01.txt",
+      "archivo_corregido": "texto_corregido/pagina_4,5,6-01.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Orden de lectura invertido por collage de tres hojas (43 -> 45 -> 44), colapso total de ecuaciones diferenciales y degradación de letras por baja resolución relativa."
+    },
+    {
+      "id": "bleh_page-0001",
+      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
+      "autor": "Rafael Aguilar Santillán (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "Sección de Ozono (13-26)",
+      "archivo_imagen": "imagenes/bleh_page-0001.jpg",
+      "archivo_ocr": "ocr_crudo/bleh_page-0001.txt",
+      "archivo_corregido": "texto_corregido/bleh_page-0001.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
+    },
+    {
+      "id": "bleh_page-0002",
+      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
+      "autor": "Rafael Aguilar Santillán (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "Sección de Ozono (13-26)",
+      "archivo_imagen": "imagenes/bleh_page-0002.jpg",
+      "archivo_ocr": "ocr_crudo/bleh_page-0002.txt",
+      "archivo_corregido": "texto_corregido/bleh_page-0002.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Corrección manual de texto histórico y fórmulas químicas."
+    },
+    {
+      "id": "bleh_page-0003",
+      "seccion_articulo": "Memoria acerca de la naturaleza, propiedades, producción y usos del Ozono",
+      "autor": "Rafael Aguilar Santillán (Socio fundador)",
+      "cuaderno": "Tomo I, Cuaderno núm. 1 (1887)",
+      "paginas_impresas": "Sección de Ozono (13-26)",
+      "archivo_imagen": "imagenes/bleh_page-0003.jpg",
+      "archivo_ocr": "ocr_crudo/bleh_page-0003.txt",
+      "archivo_corregido": "texto_corregido/bleh_page-0003.txt",
+      "estado_revision": "Revisada por humanos",
+      "errores_ocr_observados": "Corrección manual de texto histórico y observaciones experimentales del ozono."
+    }
+  ]
+}
