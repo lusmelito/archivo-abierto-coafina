@@ -17,10 +17,8 @@
       --border: #dfd9cb;
       --border-strong: #c8c0ae;
       --accent: #194a5a;
-      --accent-hover: #123744;
       --accent-soft: #e9f2f5;
       --gold: #8c6223;
-      --gold-soft: #fbf3e4;
       --ok: #1b6b3a;
       --ok-soft: #e6f4ec;
       --warn: #9a5b00;
@@ -29,17 +27,12 @@
       --err-soft: #fdeaea;
       --highlight: #ffe875;
       --shadow-sm: 0 2px 8px rgba(23, 24, 26, 0.04);
-      --shadow-md: 0 10px 28px rgba(23, 24, 26, 0.07);
+      --shadow-md: 0 10px 28px rgba(23, 24, 26, 0.08);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -61,27 +54,14 @@
       color: var(--ink);
     }
 
-    /* Animaciones clave */
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes paneEnter {
-      from {
-        opacity: 0;
-        transform: translateY(8px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes pulseDot {
@@ -100,13 +80,13 @@
       transform: translateY(0);
     }
 
-    .pane-animate {
-      animation: paneEnter 0.35s var(--ease-out);
+    .panel-enter {
+      animation: panelReveal 0.32s var(--ease-out) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .reveal.is-visible, .pane-animate, header .tag::before {
+      .reveal, .reveal.is-visible, .panel-enter, header .tag::before {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
@@ -114,12 +94,12 @@
       }
     }
 
-    /* Encabezado editorial */
+    /* Header */
     header {
       position: relative;
       background: linear-gradient(135deg, #121518 0%, #19242b 58%, #1f3942 100%);
       color: #f8f6f0;
-      padding: 3rem 1.25rem 2.5rem;
+      padding: 2.8rem 1.25rem 2.3rem;
       border-bottom: 3px solid var(--gold);
       overflow: hidden;
     }
@@ -134,7 +114,7 @@
     }
 
     .wrap {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
       position: relative;
       z-index: 1;
@@ -153,7 +133,7 @@
       color: #f3efe4;
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
       animation: fadeUp 0.55s var(--ease-out) both;
     }
 
@@ -168,23 +148,22 @@
 
     header h1 {
       color: #ffffff;
-      font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
       line-height: 1.15;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
       animation: fadeUp 0.65s 0.08s var(--ease-out) both;
     }
 
     header p {
       color: #d6d9dd;
-      max-width: 780px;
+      max-width: 760px;
       margin: 0;
-      font-size: 1rem;
       animation: fadeUp 0.65s 0.16s var(--ease-out) both;
     }
 
-    /* Barra de navegación */
+    /* Nav */
     nav {
-      background: rgba(255, 253, 249, 0.88);
+      background: rgba(255, 253, 249, 0.9);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -198,14 +177,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 0.72rem 1.25rem;
+      padding: 0.7rem 1.25rem;
       align-items: center;
       justify-content: space-between;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.35rem;
+      gap: 1.3rem;
       flex-wrap: wrap;
     }
 
@@ -232,13 +211,8 @@
       transition: transform 0.25s var(--ease-out);
     }
 
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    nav a:hover::after {
-      transform: scaleX(1);
-    }
+    nav a:hover { color: var(--accent); }
+    nav a:hover::after { transform: scaleX(1); }
 
     .json-pill {
       background: var(--accent-soft);
@@ -252,24 +226,330 @@
     .json-pill::after { display: none; }
     .json-pill:hover { background: #dcebf0; }
 
-    main {
-      padding: 2.25rem 1.25rem 4rem;
+    main { padding: 2.2rem 1.25rem 4rem; }
+    section { margin-bottom: 3.2rem; }
+    .section-head { margin-bottom: 1rem; }
+    .section-head p { margin: 0.25rem 0 0; color: var(--muted); max-width: 780px; }
+
+    /* Controles de página y búsqueda */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+      background: var(--bg-elevated);
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
-    section {
-      margin-bottom: 3.25rem;
+    .toolbar select,
+    .toolbar input[type="search"] {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .section-head {
-      margin-bottom: 1rem;
+    .toolbar select:focus,
+    .toolbar input[type="search"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(25, 74, 90, 0.14);
     }
 
-    .section-head p {
-      margin: 0.25rem 0 0;
+    .toolbar input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-status {
+      font-size: 0.88rem;
       color: var(--muted);
-      max-width: 780px;
+      margin-bottom: 1rem;
+      min-height: 1.25em;
     }
 
+    .page-meta-banner {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      padding: 0.8rem 1.05rem;
+      border-radius: 8px;
+      margin-bottom: 1.15rem;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Escenario principal: Imagen original primero */
+    .viewer-stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .image-hero {
+      padding: 1.25rem;
+      background: #fbf9f4;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .image-hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .image-hero-bar .label {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .image-hero-bar .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 0.42rem 0.78rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .image-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #efeae0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      min-height: 320px;
+    }
+
+    .image-frame img {
+      max-width: 100%;
+      width: auto;
+      max-height: 760px;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .image-frame img.zoomed {
+      max-height: none;
+      width: 100%;
+      cursor: zoom-out;
+    }
+
+    .image-frame img:not(.zoomed) {
+      cursor: zoom-in;
+    }
+
+    /* Botones autónomos de texto */
+    .text-switcher {
+      padding: 1.15rem 1.25rem;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .text-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .toggle-btn.is-open {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(25, 74, 90, 0.22);
+    }
+
+    .toggle-btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b5afa2;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .toggle-btn.is-open .dot {
+      background: #8be2ab;
+      transform: scale(1.15);
+    }
+
+    /* Cajones autónomos de texto */
+    .autonomous-drawers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding: 0 1.25rem 1.25rem;
+      background: var(--bg-elevated);
+    }
+
+    .autonomous-drawers:empty {
+      display: none;
+      padding: 0;
+    }
+
+    .autonomous-drawers.both-open {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 860px) {
+      .autonomous-drawers.both-open {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drawer {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drawer-head {
+      background: #f3f0e8;
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .drawer-close:hover {
+      background: #e6e1d5;
+    }
+
+    .drawer-body {
+      padding: 1rem;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    pre.text-view {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      color: #202328;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: #111;
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    .error-note {
+      margin-top: 1.1rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(25, 74, 90, 0.16);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      font-size: 0.91rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    /* Resto de secciones */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -303,186 +583,8 @@
       border-bottom: 1px solid #efece4;
     }
 
-    .meta-list li:last-child {
-      border-bottom: none;
-    }
+    .meta-list li:last-child { border-bottom: none; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 0.24rem 0.65rem;
-      border-radius: 999px;
-      background: var(--ok-soft);
-      color: var(--ok);
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .badge.warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    /* Buscador y selector */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-      align-items: center;
-      background: var(--bg-elevated);
-      padding: 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .toolbar select,
-    .toolbar input[type="search"] {
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      font-size: 0.93rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .toolbar select:focus,
-    .toolbar input[type="search"]:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(25, 74, 90, 0.14);
-    }
-
-    .toolbar input[type="search"] {
-      flex: 1;
-      min-width: 230px;
-    }
-
-    .search-status {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      min-height: 1.3em;
-    }
-
-    .page-meta-banner {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      padding: 0.75rem 1rem;
-      border-radius: 7px;
-      margin-bottom: 1.1rem;
-      font-size: 0.94rem;
-    }
-
-    /* Comparador 3 columnas */
-    .comparator {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.1rem;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .comparator {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pane {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .pane:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .pane-head {
-      background: #f3f0e8;
-      padding: 0.7rem 0.95rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pane-head a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .pane-head a:hover {
-      text-decoration: underline;
-    }
-
-    .pane-body {
-      padding: 1rem;
-      max-height: 600px;
-      overflow-y: auto;
-    }
-
-    .pane-body img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 5px;
-      border: 1px solid #e6e1d6;
-      transition: transform 0.35s var(--ease-out);
-    }
-
-    .pane-body img:hover {
-      transform: scale(1.015);
-    }
-
-    pre.text-view {
-      margin: 0;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: #22252a;
-    }
-
-    mark {
-      background: var(--highlight);
-      color: #111;
-      padding: 1px 3px;
-      border-radius: 3px;
-      box-shadow: 0 0 0 1px rgba(140, 98, 35, 0.22);
-    }
-
-    .error-note {
-      margin-top: 1.1rem;
-      padding: 0.9rem 1.1rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(25, 74, 90, 0.16);
-      border-left: 4px solid var(--accent);
-      border-radius: 7px;
-      font-size: 0.91rem;
-    }
-
-    /* Historia viva: Auditoría 1884 */
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -512,10 +614,7 @@
       line-height: 1.2;
     }
 
-    .kpi span {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .kpi span { font-size: 0.84rem; color: var(--muted); }
 
     .tabs {
       display: flex;
@@ -546,7 +645,6 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-      box-shadow: 0 3px 10px rgba(25, 74, 90, 0.22);
     }
 
     table {
@@ -561,19 +659,8 @@
       text-align: left;
     }
 
-    th {
-      background: #f3f0e8;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    tbody tr {
-      transition: background-color 0.18s ease;
-    }
-
-    tbody tr:hover {
-      background: #faf8f2;
-    }
+    th { background: #f3f0e8; font-weight: 700; }
+    tbody tr:hover { background: #faf8f2; }
 
     .pill-status {
       display: inline-block;
@@ -603,17 +690,17 @@
   <div class="wrap">
     <span class="tag">Hackathon CoAfina · Reto 03 · Ciencia Abierta</span>
     <h1>Memorias de la Sociedad Científica «Antonio Alzate» (1887–1888)</h1>
-    <p>Rescate digital reproducible con OCR automatizado en GitHub Actions, corrección humana verificable y análisis histórico de datos meteorológicos, matemáticos y químicos del México decimonónico.</p>
+    <p>Explora primero la lámina histórica original y abre de forma independiente el texto crudo de Tesseract 5.5.0 o la transcripción corregida por humanos.</p>
   </div>
 </header>
 
 <nav>
   <div class="wrap">
     <div class="nav-links">
-      <a href="#visor">Visor y Comparador OCR</a>
+      <a href="#visor">Imagen y Textos</a>
       <a href="#historia-viva">Historia Viva: Auditoría 1884</a>
       <a href="#contexto">Contexto y Procedencia</a>
-      <a href="#metadatos">Metadatos y Reproducibilidad</a>
+      <a href="#metadatos">Metadatos</a>
     </div>
     <a class="json-pill" href="datos/metadatos.json" target="_blank">Ver metadatos.json ↗</a>
   </div>
@@ -621,33 +708,75 @@
 
 <main class="wrap">
 
-  <!-- VISOR Y COMPARADOR -->
+  <!-- VISOR PRINCIPAL: IMAGEN PRIMERO + BOTONES AUTÓNOMOS -->
   <section id="visor" class="reveal">
     <div class="section-head">
-      <h2>1. Visor de páginas, buscador y comparador OCR</h2>
-      <p>Selecciona cualquiera de las 7 piezas procesadas para contrastar la imagen escaneada original, la salida cruda generada automáticamente por <strong>Tesseract 5.5.0</strong> y la transcripción corregida por humanos.</p>
+      <h2>1. Explorador de página original y transcripciones</h2>
+      <p>La imagen escaneada se muestra en primer plano. Usa los botones inferiores para abrir o cerrar el texto crudo y el texto corregido por separado o lado a lado.</p>
     </div>
 
     <div class="toolbar">
       <select id="pageSelect" aria-label="Seleccionar página"></select>
-      <input type="search" id="searchInput" placeholder="Buscar palabra en el texto (ej. barómetro, ozono, Bernouilli, Puebla, 1884)..." />
+      <input type="search" id="searchInput" placeholder="Buscar palabra en las transcripciones (ej. barómetro, ozono, Bernouilli, Puebla, 1884)..." />
     </div>
     <div id="searchStatus" class="search-status" aria-live="polite"></div>
 
     <div id="pageMeta" class="page-meta-banner"></div>
 
-    <div class="comparator">
-      <div class="pane">
-        <div class="pane-head"><span>Imagen original</span><a id="imgLink" href="#" target="_blank">Abrir ↗</a></div>
-        <div class="pane-body"><img id="pageImg" src="" alt="Página histórica escaneada" /></div>
+    <div class="viewer-stage">
+      <!-- 1. IMAGEN ORIGINAL -->
+      <div class="image-hero">
+        <div class="image-hero-bar">
+          <span class="label">Imagen original de la página</span>
+          <div class="actions">
+            <button type="button" class="btn-ghost" id="zoomBtn" onclick="toggleZoom()">Ampliar / Ajustar</button>
+            <a id="imgLink" class="btn-ghost" href="#" target="_blank">Abrir imagen en pestaña nueva ↗</a>
+          </div>
+        </div>
+        <div class="image-frame">
+          <img id="pageImg" src="" alt="Página histórica escaneada" onclick="toggleZoom()" />
+        </div>
       </div>
-      <div class="pane">
-        <div class="pane-head"><span>OCR crudo (Tesseract)</span><span id="ocrSize"></span></div>
-        <div class="pane-body"><pre id="ocrText" class="text-view">Cargando...</pre></div>
+
+      <!-- 2. BOTONES AUTÓNOMOS PARA ABRIR / CERRAR CADA TEXTO -->
+      <div class="text-switcher">
+        <div class="text-buttons">
+          <button type="button" class="toggle-btn" id="btnOcr" aria-expanded="false" onclick="toggleDrawer('ocr')">
+            <span class="dot"></span>
+            <span>Texto crudo (OCR)</span>
+            <small id="ocrMetaLabel" style="opacity:0.75;"></small>
+          </button>
+
+          <button type="button" class="toggle-btn" id="btnCorr" aria-expanded="false" onclick="toggleDrawer('corr')">
+            <span class="dot"></span>
+            <span>Texto corregido</span>
+            <small id="corrMetaLabel" style="opacity:0.75;"></small>
+          </button>
+        </div>
+        <span id="corrBadge" class="badge"></span>
       </div>
-      <div class="pane">
-        <div class="pane-head"><span>Texto corregido (Humano)</span><span id="corrBadge" class="badge"></span></div>
-        <div class="pane-body"><pre id="corrText" class="text-view">Cargando...</pre></div>
+
+      <!-- 3. CAJONES AUTÓNOMOS (SE MUESTRAN SOLO SI SE ABREN) -->
+      <div id="drawersContainer" class="autonomous-drawers">
+        <article class="drawer panel-enter" id="drawerOcr" style="display:none;">
+          <div class="drawer-head">
+            <span>OCR crudo · Tesseract 5.5.0</span>
+            <button type="button" class="drawer-close" onclick="toggleDrawer('ocr')">Cerrar ✕</button>
+          </div>
+          <div class="drawer-body">
+            <pre id="ocrText" class="text-view">Cargando...</pre>
+          </div>
+        </article>
+
+        <article class="drawer panel-enter" id="drawerCorr" style="display:none;">
+          <div class="drawer-head">
+            <span>Transcripción corregida · Revisión humana</span>
+            <button type="button" class="drawer-close" onclick="toggleDrawer('corr')">Cerrar ✕</button>
+          </div>
+          <div class="drawer-body">
+            <pre id="corrText" class="text-view">Cargando...</pre>
+          </div>
+        </article>
       </div>
     </div>
 
@@ -732,6 +861,7 @@
 <script>
   let metaData = null;
   const cacheText = {};
+  const openDrawers = { ocr: false, corr: false };
 
   const auditData = {
     max: [
@@ -764,6 +894,47 @@
     ]
   };
 
+  function toggleZoom() {
+    const img = document.getElementById('pageImg');
+    const btn = document.getElementById('zoomBtn');
+    img.classList.toggle('zoomed');
+    btn.textContent = img.classList.contains('zoomed') ? 'Ajustar tamaño' : 'Ampliar / Ajustar';
+  }
+
+  function syncDrawersLayout() {
+    const container = document.getElementById('drawersContainer');
+    const drawerOcr = document.getElementById('drawerOcr');
+    const drawerCorr = document.getElementById('drawerCorr');
+    const btnOcr = document.getElementById('btnOcr');
+    const btnCorr = document.getElementById('btnCorr');
+
+    drawerOcr.style.display = openDrawers.ocr ? 'block' : 'none';
+    drawerCorr.style.display = openDrawers.corr ? 'block' : 'none';
+
+    btnOcr.classList.toggle('is-open', openDrawers.ocr);
+    btnCorr.classList.toggle('is-open', openDrawers.corr);
+    btnOcr.setAttribute('aria-expanded', String(openDrawers.ocr));
+    btnCorr.setAttribute('aria-expanded', String(openDrawers.corr));
+
+    container.classList.toggle('both-open', openDrawers.ocr && openDrawers.corr);
+
+    if (openDrawers.ocr) {
+      drawerOcr.classList.remove('panel-enter');
+      void drawerOcr.offsetWidth;
+      drawerOcr.classList.add('panel-enter');
+    }
+    if (openDrawers.corr) {
+      drawerCorr.classList.remove('panel-enter');
+      void drawerCorr.offsetWidth;
+      drawerCorr.classList.add('panel-enter');
+    }
+  }
+
+  function toggleDrawer(which) {
+    openDrawers[which] = !openDrawers[which];
+    syncDrawersLayout();
+  }
+
   function renderAudit(type, btn) {
     if (btn) {
       document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
@@ -795,8 +966,7 @@
       function step(now) {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-        el.textContent = `${current}${suffix}`;
+        el.textContent = `${Math.round(eased * target)}${suffix}`;
         if (progress < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -823,14 +993,6 @@
     }, { threshold: 0.12 });
 
     els.forEach(el => observer.observe(el));
-  }
-
-  function reanimatePanes() {
-    document.querySelectorAll('.pane-body').forEach(body => {
-      body.classList.remove('pane-animate');
-      void body.offsetWidth;
-      body.classList.add('pane-animate');
-    });
   }
 
   function escapeHtml(str) {
@@ -863,9 +1025,14 @@
     const p = metaData.paginas[index];
     const query = document.getElementById('searchInput').value.trim();
 
+    document.getElementById('pageImg').classList.remove('zoomed');
+    document.getElementById('zoomBtn').textContent = 'Ampliar / Ajustar';
+
     document.getElementById('pageMeta').innerHTML = `
-      <strong>${p.seccion_articulo}</strong> — ${p.autor} · <em>Págs. impresas: ${p.paginas_impresas}</em>
+      <div><strong>${p.seccion_articulo}</strong> — ${p.autor}</div>
+      <em>Págs. impresas: ${p.paginas_impresas}</em>
     `;
+
     const imgPath = `datos/${encodeURI(p.archivo_imagen)}`;
     document.getElementById('pageImg').src = imgPath;
     document.getElementById('imgLink').href = imgPath;
@@ -881,10 +1048,10 @@
       fetchText(p.archivo_corregido)
     ]);
 
-    document.getElementById('ocrSize').textContent = `${ocr.length} car.`;
+    document.getElementById('ocrMetaLabel').textContent = `(${ocr.length} car.)`;
+    document.getElementById('corrMetaLabel').textContent = p.archivo_corregido ? `(${corr.length} car.)` : '(pendiente)';
     document.getElementById('ocrText').innerHTML = highlightText(ocr, query);
     document.getElementById('corrText').innerHTML = highlightText(corr, query);
-    reanimatePanes();
   }
 
   async function runGlobalSearch() {
@@ -906,13 +1073,19 @@
       }
     }
     status.textContent = matches.length
-      ? `Coincidencias encontradas en: ${matches.join(', ')}.`
+      ? `Coincidencias encontradas en: ${matches.join(', ')}. Abre el texto crudo o corregido para ver los resaltados.`
       : `Sin coincidencias para «${query}» en las transcripciones.`;
+
+    if (matches.length && !openDrawers.ocr && !openDrawers.corr) {
+      openDrawers.corr = true;
+      syncDrawersLayout();
+    }
   }
 
   async function init() {
     setupScrollReveal();
     renderAudit('max');
+    syncDrawersLayout();
     try {
       const res = await fetch('datos/metadatos.json');
       metaData = await res.json();
